@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v59"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v60"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1034,6 +1034,32 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .snote-copy:hover{color:var(--tx);opacity:1}
 .snote-copy svg{width:14px;height:14px}
 .snote-copy.copied,.deck-item .dact.act-copy.copied{color:var(--grn);opacity:1}
+.snote-attach{flex-shrink:0;align-self:stretch;min-height:44px;display:flex;align-items:center;justify-content:center;width:44px;background:none;border:1px solid var(--line2);border-radius:8px;color:var(--dim);cursor:pointer}
+.snote-attach:hover{color:var(--tx);background:var(--hov)}
+.snote-attach svg{width:17px;height:17px}
+.snote-add.drop{outline:2px dashed var(--dim2);outline-offset:3px}
+.snote-tray{display:none;flex-wrap:wrap;gap:8px;margin:-4px 0 12px}
+.snote-tray.has{display:flex}
+.sn-thumb{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:var(--surface)}
+.sn-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sn-thumb.up img{opacity:.45}
+.sn-thumb.err{border-color:var(--red);cursor:pointer}.sn-thumb.err img{opacity:.35}
+.sn-spin{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:snspin .8s linear infinite}
+@keyframes snspin{to{transform:rotate(360deg)}}
+.sn-err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red)}.sn-err svg{width:18px;height:18px}
+.sn-rm{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sn-rm svg{width:12px;height:12px}
+.snote-add-btn.busy{opacity:.55;pointer-events:none}
+.snote-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.snote-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.snote-img{padding:0;border:1px solid var(--line2);border-radius:7px;overflow:hidden;background:var(--surface);cursor:zoom-in;aspect-ratio:4/3}
+.snote-img img{width:100%;height:100%;object-fit:cover;display:block}
+.snote-item.done .snote-img img{opacity:.55}
+.img-view{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.88);cursor:zoom-out}
+.img-view.open{display:flex}
+.img-view img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.img-view-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--elev);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.img-view-x svg{width:18px;height:18px}
 </style></head>
 <body>
 
@@ -1098,8 +1124,11 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
       <div class="sec-head sn-head"><div class="sec-title"><i data-lucide="notebook-pen"></i> Session Notes <span class="count" id="snoteCount"></span></div></div>
       <div class="add-prime snote-add">
         <textarea class="add-input" id="snoteInput" rows="1" placeholder="Did X. Still need to test Y&hellip;" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true"></textarea>
-        <button class="add-btn snote-add-btn" onclick="addSNote()" title="Add note"><i data-lucide="plus"></i></button>
+        <button class="snote-attach" type="button" onclick="document.getElementById('snoteFile').click()" title="Add an image (or paste one)"><i data-lucide="image-plus"></i></button>
+        <input type="file" id="snoteFile" accept="image/*" multiple hidden>
+        <button class="add-btn snote-add-btn" id="snoteAddBtn" onclick="addSNote()" title="Add note"><i data-lucide="plus"></i></button>
       </div>
+      <div class="snote-tray" id="snoteTray"></div>
       <div class="snote-list" id="snoteList"></div>
     </aside>
     <aside class="home-apps"><div class="lp" id="launchpad"></div>
@@ -1252,6 +1281,9 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
     <button class="m-btn primary" onclick="saveLink()">Save</button>
   </div>
 </div></div>
+
+<!-- image viewer for session note images -->
+<div class="img-view" id="imgView" onclick="closeImgView()"><img id="imgViewImg" alt=""><button class="img-view-x" aria-label="Close"><i data-lucide="x"></i></button></div>
 
 <!-- LAUNCHER: open folder (iPhone style) -->
 <div class="lp-folder" id="lpFolder" onclick="if(event.target===this)closeFolder()">
@@ -1452,7 +1484,7 @@ function normalizeCaptures(arr){if(!Array.isArray(arr))return[];return arr.map(f
 function normalizeReminders(arr){if(!Array.isArray(arr))return[];return arr.map(function(r){var ts=(r.ts!=null?r.ts:(r.mtime||1));return{id:r.id||mid(),text:r.text||"",ts:ts,mtime:(r.mtime!=null?r.mtime:ts),del:!!r.del}})}
 function normalizeVAreas(arr){if(!Array.isArray(arr))return[];return arr.map(function(a){var ts=(a.ts!=null?a.ts:(a.mtime||1));return{id:a.id||mid(),name:a.name||"",ts:ts,mtime:(a.mtime!=null?a.mtime:ts),del:!!a.del}})}
 function normalizeVentures(arr){if(!Array.isArray(arr))return[];return arr.map(function(v){var ts=(v.ts!=null?v.ts:(v.mtime||1));return{id:v.id||mid(),name:v.name||"",ts:ts,mtime:(v.mtime!=null?v.mtime:ts),del:!!v.del}})}
-function normalizeSNotes(arr){if(!Array.isArray(arr))return[];return arr.map(function(n){var ts=(n.ts!=null?n.ts:(n.mtime||1));return{id:n.id||mid(),text:n.text||"",status:(n.status==="done"?"done":"open"),ts:ts,mtime:(n.mtime!=null?n.mtime:ts),del:!!n.del}})}
+function normalizeSNotes(arr){if(!Array.isArray(arr))return[];return arr.map(function(n){var ts=(n.ts!=null?n.ts:(n.mtime||1));return{id:n.id||mid(),text:n.text||"",imgs:(Array.isArray(n.imgs)?n.imgs.filter(function(i){return i&&i.p}).map(function(i){return{p:String(i.p),w:Number(i.w)||0,h:Number(i.h)||0}}):[]),status:(n.status==="done"?"done":"open"),ts:ts,mtime:(n.mtime!=null?n.mtime:ts),del:!!n.del}})}
 function normalizeQLinks(arr){if(!Array.isArray(arr))return[];return arr.map(function(l){var ts=(l.ts!=null?l.ts:(l.mtime||1));return{id:l.id||mid(),name:l.name||"",url:l.url||"",group:l.group||"",icon:l.icon||"",opens:Number(l.opens)||0,dark:(l.dark===true?true:(l.dark===false?false:null)),ts:ts,mtime:(l.mtime!=null?l.mtime:ts),del:!!l.del}})}
 function normalizeChats(arr){if(!Array.isArray(arr))return[];return arr.map(function(c){var ts=(c.ts!=null?c.ts:(c.mtime||1));return{id:c.id||mid(),url:c.url||"",title:c.title||"",desc:c.desc||"",ts:ts,mtime:(c.mtime!=null?c.mtime:ts),del:!!c.del}})}
 function normalizeTxn(arr){if(!Array.isArray(arr))return[];return arr.map(function(t){var ts=(t.ts!=null?t.ts:(t.mtime||1));return{id:t.id||mid(),amount:(Math.round((Number(t.amount)||0)*100)/100),direction:(t.direction==="in"?"in":"out"),merchant:t.merchant||"",category:t.category||"Other",account:t.account||"",sender:t.sender||"",business:(t.business||""),type:(/bus/i.test(String(t.type))?"business":"personal"),postedDate:(t.postedDate||null),note:t.note||"",raw:t.raw||"",source:(t.source==="manual"?"manual":"sms"),confidence:(t.confidence==null?null:Number(t.confidence)),del:!!t.del,ts:ts,mtime:(t.mtime!=null?t.mtime:ts)}})}
@@ -1485,7 +1517,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v59"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v60"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -2067,11 +2099,71 @@ function rmReminder(id){
 
 /* ===== SESSION NOTES (recent work + what's still open to test) ===== */
 function addSNote(){
-  var inp=document.getElementById("snoteInput");if(!inp)return;var v=inp.value.trim();if(!v)return;
-  var nid=mid();
-  S.sessionNotes.push({id:nid,text:v,status:"open",ts:Date.now(),mtime:Date.now(),del:false});
+  var inp=document.getElementById("snoteInput");if(!inp)return;var v=inp.value.trim();
+  if(!v&&!snPending.length)return;
+  if(snSaving)return;
+  var bad=snPending.filter(function(x){return x.status==="err"});
+  if(bad.length){toast("An image didn't upload. Tap it to retry, or remove it","alert-triangle");return}
+  var waiting=snPending.filter(function(x){return x.status==="up"});
+  if(waiting.length){snSaving=true;snRenderTray();
+    Promise.all(waiting.map(function(x){return x.promise})).then(function(){snSaving=false;addSNote()},function(){snSaving=false;snRenderTray()});return}
+  var nid=mid(),now=Date.now();
+  var imgs=snPending.map(function(x){return{p:x.path,w:x.w,h:x.h}});
+  S.sessionNotes.push({id:nid,text:v,imgs:imgs,status:"open",ts:now,mtime:now,del:false});
+  snPending.forEach(function(x){try{URL.revokeObjectURL(x.url)}catch(e){}});snPending=[];snRenderTray();
   inp.value="";inp.style.height="";save(nid);renderSNotes();
 }
+/* ---- Session note images ----
+   Pick, paste or drop images onto the note box. Each one starts uploading right
+   away (shrunk first if it is huge), shows in a small tray, and is attached to
+   the note when you add it. Images are stored privately and only load for you. */
+var snPending=[],snSaving=false;
+function snImgSrc(p){return "/api/hq-image?p="+encodeURIComponent(p)}
+function snAddFiles(files){var added=0;
+  [].slice.call(files||[]).forEach(function(f){if(!f||!/^image\//i.test(f.type||""))return;
+    var x={id:mid(),file:f,url:URL.createObjectURL(f),status:"up",path:"",w:0,h:0};snPending.push(x);snUpload(x);added++});
+  if(added)snRenderTray();return added}
+function snUpload(x){x.status="up";
+  x.promise=snPrepare(x.file).then(function(img){x.w=img.w;x.h=img.h;
+    return fetch("/api/hq-image",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify({data:img.b64,type:img.type})})
+      .then(function(r){if(r.status===401){if(typeof hqNeedSignIn==="function")hqNeedSignIn();throw new Error("Sign in to upload")}
+        return r.json().then(function(j){if(!r.ok||!j.path)throw new Error(j.error||"Upload failed");return j.path})})})
+    .then(function(path){x.path=path;x.status="ok";snRenderTray()},function(err){x.status="err";x.err=String(err&&err.message||err);snRenderTray();throw err});
+  x.promise.catch(function(){});
+  return x.promise}
+/* Small images go up as they are; big ones are shrunk to 2000px so uploads stay quick. */
+function snPrepare(file){return new Promise(function(resolve,reject){
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,MAX=2000;
+    var keep=/^image\/(jpeg|png|webp|gif)$/i.test(file.type)&&file.size<=2500000&&Math.max(w,h)<=2400;
+    if(keep){var fr=new FileReader();fr.onload=function(){URL.revokeObjectURL(url);resolve({b64:String(fr.result).split(",")[1],type:file.type.toLowerCase(),w:w,h:h})};fr.onerror=function(){reject(new Error("Couldn't read that image"))};fr.readAsDataURL(file);return}
+    var sc=Math.min(1,MAX/Math.max(w,h)),cw=Math.round(w*sc),ch=Math.round(h*sc);
+    var c=document.createElement("canvas");c.width=cw;c.height=ch;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);
+    URL.revokeObjectURL(url);
+    var data=c.toDataURL("image/jpeg",0.86);resolve({b64:data.split(",")[1],type:"image/jpeg",w:cw,h:ch})};
+  im.onerror=function(){URL.revokeObjectURL(url);reject(new Error("That file isn't an image this browser can open"))};
+  im.src=url})}
+function snRenderTray(){var t=document.getElementById("snoteTray");if(!t)return;
+  t.innerHTML=snPending.map(function(x){return '<div class="sn-thumb '+x.status+'" data-sid="'+x.id+'" title="'+(x.status==="err"?esc("Didn't upload: "+(x.err||"")+". Tap to retry"):x.status==="up"?"Uploading...":"Ready")+'"><img src="'+x.url+'" alt="">'+
+    (x.status==="up"?'<span class="sn-spin"></span>':x.status==="err"?'<span class="sn-err"><i data-lucide="rotate-ccw"></i></span>':'')+
+    '<button class="sn-rm" data-rm="'+x.id+'" aria-label="Remove image"><i data-lucide="x"></i></button></div>'}).join("");
+  t.classList.toggle("has",snPending.length>0);
+  var b=document.getElementById("snoteAddBtn");if(b){b.classList.toggle("busy",snSaving);b.title=snSaving?"Waiting for images to upload":"Add note"}
+  icons()}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#snoteTray .sn-thumb");if(!t)return;var id=t.getAttribute("data-sid");
+  if(e.target.closest(".sn-rm")){var x=snPending.find(function(y){return y.id===id});snPending=snPending.filter(function(y){return y.id!==id});if(x)try{URL.revokeObjectURL(x.url)}catch(er){}snRenderTray();return}
+  var y=snPending.find(function(z){return z.id===id});if(y&&y.status==="err"){snUpload(y);snRenderTray()}});
+function openImgView(src){var v=document.getElementById("imgView");document.getElementById("imgViewImg").src=src;v.classList.add("open");icons()}
+function closeImgView(){var v=document.getElementById("imgView");v.classList.remove("open");document.getElementById("imgViewImg").removeAttribute("src")}
+(function(){var f=document.getElementById("snoteFile"),inp=document.getElementById("snoteInput"),box=document.querySelector(".snote-add");
+  if(f)f.addEventListener("change",function(){snAddFiles(f.files);f.value="";try{inp.focus()}catch(e){}});
+  if(inp)inp.addEventListener("paste",function(e){var items=(e.clipboardData&&e.clipboardData.items)||[],files=[];
+    for(var i=0;i<items.length;i++){if(items[i].kind==="file"&&/^image\//.test(items[i].type)){var fl=items[i].getAsFile();if(fl)files.push(fl)}}
+    if(files.length){e.preventDefault();snAddFiles(files)}});
+  if(box){["dragenter","dragover"].forEach(function(n){box.addEventListener(n,function(e){if(e.dataTransfer&&[].slice.call(e.dataTransfer.types||[]).indexOf("Files")>=0){e.preventDefault();box.classList.add("drop")}})});
+    ["dragleave","drop"].forEach(function(n){box.addEventListener(n,function(){box.classList.remove("drop")})});
+    box.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();snAddFiles(e.dataTransfer.files)}})}
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("imgView").classList.contains("open"))closeImgView()})})();
 function toggleSNote(id){var n=(S.sessionNotes||[]).find(function(x){return x.id===id});if(!n)return;n.status=(n.status==="done"?"open":"done");touch(n);save(id);renderSNotes()}
 function delSNote(id){var n=(S.sessionNotes||[]).find(function(x){return x.id===id});if(!n)return;n.del=true;touch(n);save(id);renderSNotes()}
 /* Copy a task's or note's text; the button flashes a check so it's clear it worked. */
@@ -2094,8 +2186,9 @@ function renderSNotes(){
   list.forEach(function(n){
     var el=document.createElement("div");el.className="snote-item"+(n.status==="done"?" done":"");
     el.innerHTML='<div class="snote-check" onclick="toggleSNote(\''+n.id+'\')" title="'+(n.status==="done"?"Mark open":"Mark tested")+'"><i data-lucide="check"></i></div>'+
-      '<div class="snote-text">'+esc(n.text)+'</div>'+
-      '<div class="snote-acts"><button class="snote-copy" onclick="copySNote(\''+n.id+'\',this)" title="Copy text"><i data-lucide="copy"></i></button>'+
+      '<div class="snote-body">'+(n.text?'<div class="snote-text">'+esc(n.text)+'</div>':'')+
+        ((n.imgs&&n.imgs.length)?'<div class="snote-imgs">'+n.imgs.map(function(im){var src=snImgSrc(im.p);return '<button class="snote-img" type="button" onclick="openImgView(\''+src+'\')"><img src="'+src+'" alt="" loading="lazy"></button>'}).join("")+'</div>':'')+'</div>'+
+      '<div class="snote-acts">'+(n.text?'<button class="snote-copy" onclick="copySNote(\''+n.id+'\',this)" title="Copy text"><i data-lucide="copy"></i></button>':'')+
       '<button class="snote-x" onclick="delSNote(\''+n.id+'\')" title="Delete"><i data-lucide="x"></i></button></div>';
     c.appendChild(el);
   });
