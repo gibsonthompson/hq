@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v60"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v61"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1060,6 +1060,33 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .img-view img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .img-view-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--elev);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .img-view-x svg{width:18px;height:18px}
+/* Session page on a computer: the page itself stops scrolling. The capture box,
+   the note box and the headers stay put, and each list (tasks, session notes,
+   chats) scrolls on its own. Phones keep one long page. */
+@media(min-width:901px){
+  .content:has(> #tab-home.active){overflow:hidden;display:flex;flex-direction:column;padding-bottom:16px}
+  #tab-home.active{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
+  #tab-home .home-cols{flex:1;min-height:0;align-items:stretch}
+  #tab-home .home-main,#tab-home .home-side,#tab-home .home-apps{position:static;min-height:0;display:flex;flex-direction:column}
+  #tab-home .home-main>*:not(.home-scroll),#tab-home .home-side>*:not(.snote-list),#tab-home .home-apps .lp,#tab-home .chats .lp-head{flex-shrink:0}
+  #tab-home .home-scroll,#tab-home .snote-list,#tab-home .chat-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-right:6px}
+  #tab-home .chats{min-height:0;display:flex;flex-direction:column}
+  #tab-home .home-scroll::-webkit-scrollbar,#tab-home .snote-list::-webkit-scrollbar,#tab-home .chat-list::-webkit-scrollbar{width:6px}
+  #tab-home .home-scroll::-webkit-scrollbar-thumb,#tab-home .snote-list::-webkit-scrollbar-thumb,#tab-home .chat-list::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+  #tab-home .home-scroll::-webkit-scrollbar-track,#tab-home .snote-list::-webkit-scrollbar-track,#tab-home .chat-list::-webkit-scrollbar-track{background:transparent}
+}
+/* two columns (tasks | apps over notes): the right side splits, notes take the rest */
+@media(min-width:901px) and (max-width:1239px){
+  #tab-home .home-cols{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  #tab-home .home-apps .lp{flex:0 1 auto;min-height:0;max-height:50%;overflow-y:auto;scrollbar-width:thin}
+  #tab-home .chats{flex:1;min-height:130px}
+}
+/* three columns: every column runs the full height */
+@media(min-width:1240px){
+  #tab-home .home-cols{grid-template-rows:minmax(0,1fr)}
+  #tab-home .chats{flex:1}
+  #tab-home .chat-list{flex:1}
+}
 </style></head>
 <body>
 
@@ -1111,6 +1138,7 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
       </div>
       <div class="task-tools hidden" id="taskTools"><input class="task-search" id="taskSearch" placeholder="Search tasks&hellip;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" oninput="taskQuery=this.value;renderTaskViews()"></div>
       <div class="tag-row hidden" id="tagPills"></div>
+      <div class="home-scroll" id="taskScroll">
       <div id="taskBoard"></div>
 
       <div class="sec-head hidden" id="doneHead" style="cursor:pointer" onclick="doneOpen=!doneOpen;renderDone()">
@@ -1118,6 +1146,7 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
         <div class="sec-sub" id="doneHint">tap to show</div>
       </div>
       <div class="deck hidden" id="doneList"></div>
+      </div><!-- /home-scroll -->
     </div><!-- /home-main -->
 
     <aside class="home-side">
@@ -1517,7 +1546,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v60"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v61"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
