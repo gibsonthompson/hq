@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v62"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v63"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1092,6 +1092,22 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .lp-row-label svg{width:12px;height:12px}
 .lp-tail{grid-column:1/-1;display:flex;justify-content:space-around}
 .lp-tail>.app{flex:0 1 25%}
+.fix-step{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px;font-size:13.5px;color:var(--dim);line-height:1.45}
+.fix-n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--vio);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.fix-cmd{display:flex;gap:8px;align-items:stretch;margin:0 0 14px}
+.fix-cmd code{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);font:12px/1.45 'JetBrains Mono',ui-monospace,monospace;color:var(--tx);word-break:break-all}
+.fix-cmd .m-btn{flex:0 0 46px;padding:0}
+.fix-paste{font:12px/1.5 'JetBrains Mono',ui-monospace,monospace;resize:vertical;min-height:84px}
+.fix-results{max-height:40vh;overflow-y:auto;margin-top:10px}
+.fix-sub{font-size:11px;font-weight:700;color:var(--dim2);margin:12px 0 6px;letter-spacing:.02em}
+.fix-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.fix-nm{font-weight:600;font-size:13.5px;min-width:120px}
+.fix-st{font-size:12.5px;color:var(--dim)}.fix-st svg{width:13px;height:13px;vertical-align:-2px}
+.fix-row.ok .fix-st{color:var(--grn)}
+.fix-row.miss{border-style:dashed}
+.fix-opts{display:flex;flex-wrap:wrap;gap:6px}
+.fix-opts .lf-chip{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+.fix-empty{font-size:12.5px;color:var(--amb);padding:6px 2px}
 </style></head>
 <body>
 
@@ -1328,6 +1344,20 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
   </div>
 </div>
 
+<!-- VS Code: match every project link to its real folder on the Mac -->
+<div class="modal" id="fixModal"><div class="modal-box" style="max-width:560px">
+  <div class="modal-title"><i data-lucide="folder-search"></i> Fix Folder Paths</div>
+  <div class="fix-step"><span class="fix-n">1</span><div>Copy this, paste it into Terminal on your Mac and press Enter. It lists every project folder you have.</div></div>
+  <div class="fix-cmd"><code id="fixCmd"></code><button class="m-btn" type="button" id="fixCopy" onclick="copyText(FIX_CMD,this)"><i data-lucide="copy"></i></button></div>
+  <div class="fix-step"><span class="fix-n">2</span><div>Copy everything it prints and paste it here.</div></div>
+  <textarea class="m-in fix-paste" id="fixPaste" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="/Users/you/voiceai/voiceai-connect&#10;/Users/you/hq&#10;..."></textarea>
+  <div class="fix-results" id="fixResults"></div>
+  <div class="m-actions">
+    <button class="m-btn" onclick="closeModal('fixModal')">Cancel</button>
+    <button class="m-btn primary" id="fixSave" onclick="saveFixPaths()">Update Links</button>
+  </div>
+</div></div>
+
 <!-- CHAT editor -->
 <div class="modal" id="chatModal"><div class="modal-box" style="max-width:440px">
   <div class="modal-title"><i data-lucide="message-square"></i> <span id="chatModalTitle">Add Chat</span></div>
@@ -1551,7 +1581,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v62"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v63"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -2667,11 +2697,53 @@ function renderFolder(){var g=lpOpenFolder;if(g==null)return;var ls=linksIn(g);
   var grid=document.getElementById("lpfGrid");grid.className="lpf-grid"+(lpEdit?" editing":"");
   grid.innerHTML=ls.map(appTile).join("");
   document.getElementById("lpfHint").innerHTML='<span class="lpf-note">'+(lpEdit?"Tap a link to edit it, or the name to rename the folder":(ls.length+" link"+(ls.length===1?"":"s")))+'</span>'+
-    '<div class="lpf-acts"><button class="lpf-btn" onclick="openLinkModal(null,lpOpenFolder)"><i data-lucide="plus"></i> Add Link</button><button class="lpf-btn'+(lpEdit?" on":"")+'" onclick="toggleLpEdit()"><i data-lucide="'+(lpEdit?"check":"pencil")+'"></i> '+(lpEdit?"Done":"Edit")+'</button></div>';
+    '<div class="lpf-acts">'+(isCodeFolder(g)?'<button class="lpf-btn" onclick="openFixPaths()"><i data-lucide="folder-search"></i> Fix Folder Paths</button>':'')+'<button class="lpf-btn" onclick="openLinkModal(null,lpOpenFolder)"><i data-lucide="plus"></i> Add Link</button><button class="lpf-btn'+(lpEdit?" on":"")+'" onclick="toggleLpEdit()"><i data-lucide="'+(lpEdit?"check":"pencil")+'"></i> '+(lpEdit?"Done":"Edit")+'</button></div>';
   icons()}
 function renameFolder(){var g=lpOpenFolder;if(g==null||!lpEdit)return;
   uiPrompt("Rename folder",g,{message:"Every link in this folder moves to the new name."}).then(function(v){if(v==null)return;v=String(v).trim();if(!v||v===g)return;
     linksIn(g).forEach(function(l){l.group=v;touch(l);save(l.id)});lpOpenFolder=v;renderLaunchpad();lastSig=stateSignature()})}
+/* ---- Fix Folder Paths ----
+   A VS Code link only works if it points at the exact folder on the Mac, and
+   SESH can't look at the Mac itself. So: one Terminal command lists every git
+   project folder, he pastes the result, and each VS Code link is matched to its
+   folder by name (a link already pointing at a real listed folder is kept).
+   Folders with no link yet can be added in one tap. */
+var FIX_CMD="find ~ -maxdepth 4 -type d -name .git -not -path '*/node_modules/*' -not -path '*/Library/*' -not -path '*/.Trash/*' 2>/dev/null | sed 's#/\\.git$##'";
+var fixPick={},fixAdd={};
+function isCodeFolder(g){return linksIn(g).length>0&&linksIn(g).every(function(l){return isCode(normUrl(l.url))})}
+function codeLinks(){return live(S.qlinks).filter(function(l){return isCode(normUrl(l.url))})}
+function fixFolders(){return (document.getElementById("fixPaste").value||"").split(/\r?\n/).map(function(x){return x.trim().replace(/^["']|["']$/g,"").replace(/\/\.git\/?$/,"").replace(/\/+$/,"")}).filter(function(x){return /^\/(Users|home)\//.test(x)}).filter(function(x,i,a){return a.indexOf(x)===i})}
+function baseName(p){return String(p||"").split("/").filter(Boolean).pop()||""}
+/* copies in Downloads or numbered "name 2" folders are usually stale, so the real one wins */
+function folderScore(p){var b=baseName(p);return (/\/Downloads\//.test(p)?2:0)+(/ \d+$|\(\d+\)$/.test(b)?4:0)+p.split("/").length*0.01}
+function fixMatches(l,folders){var cur=codePath(normUrl(l.url)),key=baseName(cur).toLowerCase();
+  /* right already: it is one of the listed folders, or a workspace folder that holds some of them */
+  var exact=folders.filter(function(f){return f===cur||f.indexOf(cur+"/")===0});if(exact.length)return{keep:true,opts:[cur],holds:exact};
+  var same=folders.filter(function(f){var b=baseName(f).toLowerCase();return b===key||b.replace(/ \d+$/,"")===key});
+  return{keep:false,opts:same.sort(function(a,b){return folderScore(a)-folderScore(b)})}}
+function renderFixResults(){var box=document.getElementById("fixResults"),folders=fixFolders(),ls=codeLinks();
+  if(!folders.length){box.innerHTML=document.getElementById("fixPaste").value.trim()?'<div class="fix-empty">No project folders in what you pasted. Paste the lines that start with /Users/.</div>':'';document.getElementById("fixSave").disabled=true;return}
+  var used={},h='<div class="fix-sub">Your VS Code Links</div>';
+  ls.forEach(function(l){var m=fixMatches(l,folders),cur=codePath(normUrl(l.url));
+    if(m.keep){used[cur]=1;(m.holds||[]).forEach(function(f){used[f]=1});h+='<div class="fix-row ok"><span class="fix-nm">'+esc(l.name)+'</span><span class="fix-st"><i data-lucide="check"></i> Already right</span></div>';return}
+    if(!m.opts.length){h+='<div class="fix-row miss"><span class="fix-nm">'+esc(l.name)+'</span><span class="fix-st">No folder named <b>'+esc(baseName(cur))+'</b> found, left as is. Edit it to pick one.</span></div>';return}
+    if(!fixPick[l.id]||m.opts.indexOf(fixPick[l.id])<0)fixPick[l.id]=m.opts[0];used[fixPick[l.id]]=1;
+    h+='<div class="fix-row new"><span class="fix-nm">'+esc(l.name)+'</span><div class="fix-opts">'+m.opts.map(function(o){return '<button type="button" class="lf-chip'+(fixPick[l.id]===o?" on":"")+'" data-l="'+l.id+'" data-p="'+esc(o)+'">'+esc(shortPathFor(o))+'</button>'}).join("")+'</div></div>'});
+  var extra=folders.filter(function(f){return !used[f]&&!ls.some(function(l){return codePath(normUrl(l.url))===f})});
+  if(extra.length){h+='<div class="fix-sub">Also Found (Tap To Add)</div><div class="fix-opts">'+extra.map(function(f){return '<button type="button" class="lf-chip'+(fixAdd[f]?" on":"")+'" data-add="'+esc(f)+'">'+(fixAdd[f]?'<i data-lucide="check"></i>':'<i data-lucide="plus"></i>')+esc(baseName(f))+'</button>'}).join("")+'</div>'}
+  box.innerHTML=h;document.getElementById("fixSave").disabled=false;
+  box.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){fixPick[b.getAttribute("data-l")]=b.getAttribute("data-p");renderFixResults()}});
+  box.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-add");fixAdd[f]=!fixAdd[f];renderFixResults()}});
+  icons()}
+function shortPathFor(p){var m=String(p).match(/^\/(Users|home)\/[^\/]+/);return m?"~"+p.slice(m[0].length):p}
+function openFixPaths(){if(lpOpenFolder!=null)closeFolder();fixPick={};fixAdd={};document.getElementById("fixCmd").textContent=FIX_CMD;document.getElementById("fixPaste").value="";renderFixResults();openModal("fixModal");setTimeout(function(){try{document.getElementById("fixPaste").focus()}catch(e){}},120)}
+function saveFixPaths(){var folders=fixFolders();if(!folders.length)return;var n=0,a=0;
+  codeLinks().forEach(function(l){var p=fixPick[l.id];if(!p)return;var u=pathToCode(p);if(u!==l.url){l.url=u;touch(l);save(l.id);n++}});
+  Object.keys(fixAdd).forEach(function(f){if(!fixAdd[f])return;var t=Date.now(),id=mid();S.qlinks.push({id:id,name:niceName(pathToCode(f)),url:pathToCode(f),group:"VS Code",icon:"",opens:0,dark:null,ts:t,mtime:t,del:false});save(id);a++});
+  var home=(folders[0].match(/^\/(Users|home)\/[^\/]+/)||[])[0];if(home)try{localStorage.setItem("sesh_home",home)}catch(e){}
+  closeModal("fixModal");renderLaunchpad();lastSig=stateSignature();
+  toast(n||a?("Updated "+n+" link"+(n===1?"":"s")+(a?(", added "+a):"")):"Everything already points at the right folders","check")}
+(function(){var t=document.getElementById("fixPaste");if(t)t.addEventListener("input",renderFixResults)})();
 /* Folder chips. "New Folder" turns into a small text box right there. */
 var lnkNewFolder=false;
 function renderLnkFolders(){var box=document.getElementById("lnkFolders");var names=folderNames();if(lnkFolderPick&&names.map(function(x){return x.toLowerCase()}).indexOf(lnkFolderPick.toLowerCase())<0)names.push(lnkFolderPick);
