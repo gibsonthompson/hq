@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v61"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v62"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1087,6 +1087,11 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
   #tab-home .chats{flex:1}
   #tab-home .chat-list{flex:1}
 }
+.lp-row{margin:0 0 12px;padding:8px 6px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,0.025)}
+.lp-row-label{display:flex;align-items:center;gap:6px;padding:0 4px 8px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--dim2)}
+.lp-row-label svg{width:12px;height:12px}
+.lp-tail{grid-column:1/-1;display:flex;justify-content:space-around}
+.lp-tail>.app{flex:0 1 25%}
 </style></head>
 <body>
 
@@ -1546,7 +1551,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v61"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v62"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -1728,7 +1733,7 @@ function backfillTs(reupload){
    device is never re-added. */
 var cloudOk=false,setupRan=false;
 function afterCloudLoad(){if(setupRan)return;setupRan=true;
-  try{var before=stateSignature();migratePins();seedCodeLinks();migrateApps55();repairLinks();if(stateSignature()!==before){if(uiBusy())deferredRender=true;else forceRender()}}catch(e){console.warn("setup step failed",e)}}
+  try{var before=stateSignature();migratePins();seedCodeLinks();migrateApps55();migrateRow62();repairLinks();if(stateSignature()!==before){if(uiBusy())deferredRender=true;else forceRender()}}catch(e){console.warn("setup step failed",e)}}
 function pullRemote(cb){if(!sb){remoteLoaded=true;setSync("local");if(cb)cb(false);return}
   var PAGE=250,acc=[];
   function page(from){
@@ -2541,8 +2546,13 @@ function prior(rank){return Math.max(0,40-rank)/10}
 function likelyCmp(a,b){return (b.score-a.score)||(a.rank-b.rank)||((a.ts||0)-(b.ts||0))||String(a.key).localeCompare(String(b.key))}
 function linkEntry(l){var r=linkRank(l);return {kind:"link",key:l.id,link:l,rank:r,ts:l.ts||0,score:(l.opens||0)+prior(r)}}
 function linksIn(g){return linksSorted().filter(function(l){return (l.group||"").trim().toLowerCase()===String(g).toLowerCase()}).map(linkEntry).sort(likelyCmp).map(function(e){return e.link})}
+/* "Engine Room": the hosting and database apps, as their own row at the top of
+   Apps. It is a normal folder name under the hood, so any app can be moved in or
+   out of it from the app editor's Folder picker. */
+var ROW_GROUP="Engine Room";
+function isRowGroup(g){return String(g||"").trim().toLowerCase()===ROW_GROUP.toLowerCase()}
 function launchItems(){var out=[];
-  folderNames().forEach(function(g){var ls=linksIn(g);if(!ls.length)return;var best=Math.min.apply(null,ls.map(linkRank));var opens=ls.reduce(function(s,l){return s+(l.opens||0)},0);
+  folderNames().forEach(function(g){if(isRowGroup(g))return;var ls=linksIn(g);if(!ls.length)return;var best=Math.min.apply(null,ls.map(linkRank));var opens=ls.reduce(function(s,l){return s+(l.opens||0)},0);
     out.push({kind:"folder",key:g,name:g,rank:best,ts:Math.min.apply(null,ls.map(function(l){return l.ts||0})),score:opens+prior(best)})});
   linksSorted().filter(function(l){return !(l.group||"").trim()}).forEach(function(l){out.push(linkEntry(l))});
   return out.sort(likelyCmp)}
@@ -2570,9 +2580,20 @@ function renderLaunchpad(){var lp=document.getElementById("launchpad");if(!lp)re
   var ctl='<div class="lp-ctl"><button class="lp-btn" onclick="openLinkModal(null,\'\')" title="Add a link" aria-label="Add a link"><i data-lucide="plus"></i></button>'+
     (any?'<button class="lp-btn'+(lpEdit?" on":"")+'" onclick="toggleLpEdit()" title="'+(lpEdit?"Done editing":"Edit links")+'" aria-label="'+(lpEdit?"Done editing":"Edit links")+'"><i data-lucide="'+(lpEdit?"check":"pencil")+'"></i></button>':'')+'</div>';
   lp.className="lp"+(lpEdit?" editing":"")+(any?"":" empty");
-  lp.innerHTML='<div class="lp-head"><span class="lp-title">Apps</span>'+ctl+'</div>'+(any?'<div class="lp-grid">'+h+'</div>':'<div class="lp-empty">Add the sites you keep open in tabs. Group each business’s tools into a folder.</div>');
+  var row=linksIn(ROW_GROUP),rowH=row.length?'<div class="lp-row"><div class="lp-row-label"><i data-lucide="server"></i>'+ROW_GROUP+'</div><div class="lp-grid lp-row-grid" style="grid-template-columns:repeat('+Math.min(row.length,4)+',1fr)">'+row.map(appTile).join("")+'</div></div>':'';
+  any=any||row.length>0;
+  lp.className="lp"+(lpEdit?" editing":"")+(any?"":" empty");
+  lp.innerHTML='<div class="lp-head"><span class="lp-title">Apps</span>'+ctl+'</div>'+rowH+(items.length?'<div class="lp-grid lp-main-grid">'+h+'</div>':(row.length?'':'<div class="lp-empty">Add the sites you keep open in tabs. Group each business’s tools into a folder.</div>'));
   if(lpOpenFolder!=null)renderFolder();
-  icons()}
+  icons();lpBalance()}
+/* No half-empty last row: whatever is left over spreads across the full width. */
+function lpBalance(){document.querySelectorAll("#launchpad .lp-grid").forEach(function(g){
+  var tail=g.querySelector(".lp-tail");if(tail){while(tail.firstChild)g.insertBefore(tail.firstChild,tail);tail.remove()}
+  var tiles=[].slice.call(g.children);if(!tiles.length)return;
+  var cols=getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length||1,r=tiles.length%cols;
+  if(!r||tiles.length<=cols)return;
+  var t=document.createElement("div");t.className="lp-tail";tiles.slice(tiles.length-r).forEach(function(x){t.appendChild(x)});g.appendChild(t)})}
+var lpBalT=null;window.addEventListener("resize",function(){clearTimeout(lpBalT);lpBalT=setTimeout(lpBalance,80)});
 /* One-time starter set of links, added after the cloud has loaded. Stable ids,
    so every device agrees; a link is skipped if it already exists (even deleted)
    or if he already saved the same site himself, so nothing is ever duplicated
@@ -2582,9 +2603,9 @@ var LINK_SEED=[
   ["ql_claude","Claude","https://claude.ai",""],
   ["ql_chatgpt","ChatGPT","https://chatgpt.com",""],
   ["ql_github","GitHub","https://github.com/gibsonthompson",""],
-  ["ql_vercel","Vercel","https://vercel.com/dashboard",""],
-  ["ql_supabase","Supabase","https://supabase.com/dashboard/projects",""],
-  ["ql_do","Digital Ocean","https://cloud.digitalocean.com/apps",""],
+  ["ql_vercel","Vercel","https://vercel.com/dashboard","Engine Room"],
+  ["ql_supabase","Supabase","https://supabase.com/dashboard/projects","Engine Room"],
+  ["ql_do","Digital Ocean","https://cloud.digitalocean.com/apps","Engine Room"],
   ["ql_vapi","Vapi","https://dashboard.vapi.ai",""],
   ["ql_telnyx","Telnyx","https://portal.telnyx.com",""],
   ["ql_gmail","Gmail","https://mail.google.com",""],
@@ -2615,6 +2636,11 @@ function migrateApps55(){if(!cloudOk||findAny("mig_apps55"))return;var n=0;
   ["ql_vacadmin","ql_stripe"].forEach(function(id){var g=findAny(id);if(g&&!g.item.del&&/^voiceai connect$/i.test(g.item.group||"")){g.item.group="";touch(g.item);save(id);n++}});
   var t=Date.now();S.qlinks.push({id:"mig_apps55",name:"",url:"",group:"",icon:"",opens:0,dark:null,ts:t,mtime:t,del:true});pushItem("mig_apps55");
   if(n){saveLocal();lastSig=stateSignature()}}
+/* v62: Vercel, Supabase and Digital Ocean move into the Engine Room row (once) */
+function migrateRow62(){if(!cloudOk||findAny("mig_row62"))return;var n=0;
+  ["ql_vercel","ql_supabase","ql_do"].forEach(function(id){var g=findAny(id);if(g&&!g.item.del&&!(g.item.group||"").trim()){g.item.group=ROW_GROUP;touch(g.item);save(id);n++}});
+  var t=Date.now();S.qlinks.push({id:"mig_row62",name:"",url:"",group:"",icon:"",opens:0,dark:null,ts:t,mtime:t,del:true});pushItem("mig_row62");
+  if(n){saveLocal();lastSig=stateSignature();if(activeTab==="home")renderLaunchpad()}}
 function toggleLpEdit(){lpEdit=!lpEdit;renderLaunchpad()}
 /* one click handler for every tile, on the bar and inside a folder */
 document.addEventListener("click",function(ev){
