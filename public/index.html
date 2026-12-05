@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v63"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v64"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1108,6 +1108,13 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .fix-opts{display:flex;flex-wrap:wrap;gap:6px}
 .fix-opts .lf-chip{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
 .fix-empty{font-size:12.5px;color:var(--amb);padding:6px 2px}
+.spell-toggle{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--tx);text-align:left;cursor:pointer;font-family:inherit}
+.spell-toggle b{display:block;font-size:14px;font-weight:600}
+.spell-toggle small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--dim)}
+.spell-toggle .sw{flex:0 0 38px;height:22px;border-radius:11px;background:var(--line2);position:relative;margin-top:1px;transition:background .15s}
+.spell-toggle .sw span{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.spell-toggle.on .sw{background:var(--grn)}
+.spell-toggle.on .sw span{transform:translateX(16px)}
 </style></head>
 <body>
 
@@ -1136,7 +1143,7 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
     <div class="home-main">
       <div class="cap">
         <div class="add-prime cap-row">
-          <textarea class="add-input" id="nmInput" rows="1" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true"></textarea>
+          <textarea class="add-input" id="nmInput" rows="1" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" data-1p-ignore data-lpignore="true"></textarea>
           <button class="add-btn" onclick="addNM()"><i data-lucide="corner-down-left"></i> Add</button>
         </div>
         <div class="cap-opts">
@@ -1173,7 +1180,7 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
     <aside class="home-side">
       <div class="sec-head sn-head"><div class="sec-title"><i data-lucide="notebook-pen"></i> Session Notes <span class="count" id="snoteCount"></span></div></div>
       <div class="add-prime snote-add">
-        <textarea class="add-input" id="snoteInput" rows="1" placeholder="Did X. Still need to test Y&hellip;" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true"></textarea>
+        <textarea class="add-input" id="snoteInput" rows="1" placeholder="Did X. Still need to test Y&hellip;" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" data-1p-ignore data-lpignore="true"></textarea>
         <button class="snote-attach" type="button" onclick="document.getElementById('snoteFile').click()" title="Add an image (or paste one)"><i data-lucide="image-plus"></i></button>
         <input type="file" id="snoteFile" accept="image/*" multiple hidden>
         <button class="add-btn snote-add-btn" id="snoteAddBtn" onclick="addSNote()" title="Add note"><i data-lucide="plus"></i></button>
@@ -1289,6 +1296,10 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
   <div class="m-actions">
     <button class="m-btn" onclick="closeModal('sbModal')">Close</button>
     <button class="m-btn primary" onclick="saveSbSettings()">Save &amp; Reload</button>
+  </div>
+  <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+    <div class="m-label">Writing</div>
+    <button type="button" class="spell-toggle" id="spellToggle" onclick="setSpellOn(!spellOn())"><span class="sw"><span></span></span><span><b>Auto-Correct Spelling</b><small>Fixes typos in tasks and session notes right after you save them. Never rewords. Every fix can be undone.</small></span></button>
   </div>
   <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
     <div class="m-label">Diagnostics</div>
@@ -1581,7 +1592,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v63"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v64"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -2019,13 +2030,13 @@ var capPrio=0;
 function setCapPrio(l){capPrio=l;document.querySelectorAll("#capPrio button").forEach(function(b){b.classList.toggle("on",parseInt(b.dataset.lvl)===l)});var i=document.getElementById("nmInput");if(i&&window.innerWidth>760)try{i.focus()}catch(e){}}
 function addNM(){var inp=document.getElementById("nmInput");var v=inp.value.trim();if(!v)return;var p=parseTags(v);var nid=mid();var lvl=capPrio;
   S.needleMovers.push({id:nid,text:(p.text||v),tags:p.tags,done:false,del:false,ts:Date.now(),pin:0,prio:lvl,mtime:Date.now(),duration:1,venture:""});
-  inp.value="";inp.style.height="";save(nid);setCapPrio(0);forceRender();
+  inp.value="";inp.style.height="";save(nid);setCapPrio(0);forceRender();spellFix(nid);
   toast(lvl?("Added to "+PRIO[lvl].label):"Added to On Deck","corner-down-left");
   var row=deckRowEl(nid);if(row){row.classList.add("just-added");setTimeout(function(){row.classList.remove("just-added")},1400)}}
 
 
 function uncomplete(id){var f=findRef(id);if(!f)return;f.ref.done=false;f.ref.doneTs=null;touch(f.ref);save(id);forceRender()}
-function editTask(id){var f=findRef(id);if(!f)return;var tags=f.ref.tags||[];var cur=(f.ref.text||"")+(tags.length?" "+tags.map(function(t){return "#"+t}).join(" "):"");uiPrompt("Edit task",cur,{multiline:true}).then(function(v){if(v==null)return;v=v.trim();if(!v)return;var p=parseTags(v);f.ref.text=(p.text||v);f.ref.tags=p.tags;touch(f.ref);save(id);forceRender()})}
+function editTask(id){var f=findRef(id);if(!f)return;var tags=f.ref.tags||[];var cur=(f.ref.text||"")+(tags.length?" "+tags.map(function(t){return "#"+t}).join(" "):"");uiPrompt("Edit task",cur,{multiline:true,spell:true}).then(function(v){if(v==null)return;v=v.trim();if(!v)return;var p=parseTags(v);f.ref.text=(p.text||v);f.ref.tags=p.tags;touch(f.ref);save(id);forceRender();spellFix(id)})}
 /* ===== ON DECK: complete / delete, rebuilt from scratch =====
    These never redraw the whole list. They update state and surgically remove
    the one row, so a background sync re-render can never collide with a click
@@ -2162,6 +2173,34 @@ function rmReminder(id){
 
 
 /* ===== SESSION NOTES (recent work + what's still open to test) ===== */
+/* ---- Auto spelling cleanup ----
+   Typing: the browser underlines misspellings and the Mac/iPhone's own
+   autocorrect works in the task and note boxes.
+   On save: the text goes to SESH's server, where Claude fixes only typos and
+   misspellings (never rewording, never names/brands/code/links). The server
+   throws away anything that changed more than a typo pass would. The fix is
+   applied only if the item wasn't edited in the meantime, and every fix shows
+   what changed with an Undo. Turn it off under Settings. */
+var SPELL_KEEP_BASE=["SESH","HQ","VoiceAI Connect","VAC","CallBird","Vapi","VAPI","Telnyx","Supabase","Vercel","Stripe","ElevenLabs","Brevo","GoHighLevel","GHL","Claude","ChatGPT","Alyne","Clyde","Greenline","JB Lawn","RSA","GTC","ScopeBook","Remotion","PWA","SMS","10DLC","API","UI","UX","CRM","SEO","Next.js","Node","DigitalOcean","Gmail","VS Code"];
+function spellOn(){try{return localStorage.getItem("sesh_spell")!=="off"}catch(e){return true}}
+function setSpellOn(on){try{localStorage.setItem("sesh_spell",on?"on":"off")}catch(e){}var b=document.getElementById("spellToggle");if(b)b.classList.toggle("on",on)}
+function spellKeep(){var k=SPELL_KEEP_BASE.slice();
+  live(S.qlinks).forEach(function(l){if(l.name)k.push(l.name);if(l.group)k.push(l.group)});
+  live(S.projects).forEach(function(p){if(p.title)k.push(p.title)});
+  (S.chats?live(S.chats):[]).forEach(function(c){if(c.title)k.push(c.title)});
+  return k.filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,250)}
+function spellFix(id){if(!spellOn()||!navigator.onLine)return;var g=findAny(id);if(!g||g.item.del)return;var it=g.item,orig=String(it.text||"");
+  /* nothing worth checking: very short, or no real words */
+  if(orig.trim().length<4||!/[a-z]{3,}/i.test(orig))return;
+  fetch("/api/hq-spell",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify({text:orig,keep:spellKeep()})})
+    .then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||typeof j.text!=="string"||j.text===orig||!(j.changes||[]).length)return;
+      var cur=findAny(id);if(!cur||cur.item.del||cur.item.text!==orig)return; /* edited since, leave it alone */
+      cur.item.text=j.text;touch(cur.item);save(id);spellRedraw(id);
+      var shown=j.changes.slice(0,3).map(function(c){return (c.from||"(none)")+" → "+(c.to||"(removed)")}).join(", ")+(j.changes.length>3?" +"+(j.changes.length-3)+" more":"");
+      toast("Fixed: "+shown+" · tap to undo","spell-check",function(){var u=findAny(id);if(u&&u.item.text===j.text){u.item.text=orig;touch(u.item);save(id);spellRedraw(id)}})})
+    .catch(function(){})}
+function spellRedraw(id){lastSig=stateSignature();if(activeTab==="home"){if(S.sessionNotes.some(function(n){return n.id===id}))renderSNotes();else forceRender()}}
 function addSNote(){
   var inp=document.getElementById("snoteInput");if(!inp)return;var v=inp.value.trim();
   if(!v&&!snPending.length)return;
@@ -2176,6 +2215,7 @@ function addSNote(){
   S.sessionNotes.push({id:nid,text:v,imgs:imgs,status:"open",ts:now,mtime:now,del:false});
   snPending.forEach(function(x){try{URL.revokeObjectURL(x.url)}catch(e){}});snPending=[];snRenderTray();
   inp.value="";inp.style.height="";save(nid);renderSNotes();
+  if(v)spellFix(nid);
 }
 /* ---- Session note images ----
    Pick, paste or drop images onto the note box. Each one starts uploading right
@@ -3071,7 +3111,7 @@ function uiPrompt(title,def,opts){opts=opts||{};
     var msg=document.getElementById("uiPromptMsg");
     if(opts.message){msg.textContent=opts.message;msg.style.display="block"}else{msg.style.display="none"}
     var field=document.getElementById("uiPromptField");
-    field.value=(def!=null?def:"");field.rows=opts.multiline?5:2;
+    field.value=(def!=null?def:"");field.rows=opts.multiline?5:2;field.spellcheck=!!opts.spell;field.setAttribute("autocorrect",opts.spell?"on":"off");
     var ok=document.getElementById("uiPromptOk"),cancel=document.getElementById("uiPromptCancel");
     ok.textContent=opts.okText||"Save";
     function done(v){m.classList.remove("show");ok.onclick=null;cancel.onclick=null;field.onkeydown=null;m._esc=null;setTimeout(flushDeferred,120);resolve(v)}
@@ -3103,7 +3143,7 @@ function uiPick(title,items,opts){opts=opts||{};
     m.classList.add("show");icons();
   });
 }
-function openSbSettings(){try{document.getElementById("sbUrl").value=(SUPABASE_URL.indexOf("REPLACE")===0?"":SUPABASE_URL);document.getElementById("sbKey").value=(SUPABASE_ANON_KEY.indexOf("REPLACE")===0?"":SUPABASE_ANON_KEY)}catch(e){}
+function openSbSettings(){setSpellOn(spellOn());try{document.getElementById("sbUrl").value=(SUPABASE_URL.indexOf("REPLACE")===0?"":SUPABASE_URL);document.getElementById("sbKey").value=(SUPABASE_ANON_KEY.indexOf("REPLACE")===0?"":SUPABASE_ANON_KEY)}catch(e){}
   var el=document.getElementById("sbDiag");
   if(el){el.innerHTML="Build <b>"+BUILD+"</b><br>Realtime: <b>"+(rtConnected?"connected":"polling")+"</b><br>This device: <b>"+live(S.needleMovers).length+"</b> tasks, "+live(S.goals).length+" goals, "+live(S.notes).length+" notes, "+live(S.projects).length+" projects<br>Cloud library loaded: <b>"+(sbLibLoaded?"yes":"NO")+"</b><br>Cloud: checking\u2026";
     if(sb)sb.from("hq_items").select("kind,deleted,data").eq("user_key","gibson").then(function(r){
