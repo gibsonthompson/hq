@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v64"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v65"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1115,6 +1115,16 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .spell-toggle .sw span{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
 .spell-toggle.on .sw{background:var(--grn)}
 .spell-toggle.on .sw span{transform:translateX(16px)}
+.cap .cap-input{width:100%;display:block;min-height:46px;margin:0 0 10px}
+.cap-adds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cap-add{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--elev);color:var(--tx);font:600 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .12s,border-color .12s,transform .06s}
+.cap-add:active{transform:scale(.98)}
+.cap-add .pdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cap-add kbd{margin-left:2px;padding:2px 5px;border-radius:4px;border:1px solid var(--line2);font:500 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--dim2);background:transparent}
+.cap-add.hi .pdot{background:var(--red)}.cap-add.hi:hover{border-color:var(--red);background:rgba(239,68,68,.10)}
+.cap-add.md .pdot{background:var(--amb)}.cap-add.md:hover{border-color:var(--amb);background:rgba(245,158,11,.10)}
+.cap-add.lo .pdot{background:var(--cy)}.cap-add.lo:hover{border-color:var(--cy);background:rgba(34,211,238,.10)}
+@media(max-width:760px){.cap-add kbd{display:none}.cap-add{padding:13px 6px;font-size:14px}}
 </style></head>
 <body>
 
@@ -1142,24 +1152,18 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
    <div class="home-cols">
     <div class="home-main">
       <div class="cap">
-        <div class="add-prime cap-row">
-          <textarea class="add-input" id="nmInput" rows="1" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" data-1p-ignore data-lpignore="true"></textarea>
-          <button class="add-btn" onclick="addNM()"><i data-lucide="corner-down-left"></i> Add</button>
-        </div>
-        <div class="cap-opts">
-          <div class="cap-seg" id="capPrio">
-            <button data-lvl="0" class="on" onclick="setCapPrio(0)">On Deck</button>
-            <button data-lvl="1" onclick="setCapPrio(1)"><span class="pdot" style="background:var(--cy)"></span>Low</button>
-            <button data-lvl="2" onclick="setCapPrio(2)"><span class="pdot" style="background:var(--amb)"></span>Med</button>
-            <button data-lvl="3" onclick="setCapPrio(3)"><span class="pdot" style="background:var(--red)"></span>High</button>
-          </div>
-          <span class="cap-hint"><kbd>/</kbd> capture &middot; <kbd>Enter</kbd> save &middot; <kbd>Shift</kbd>+<kbd>Enter</kbd> new line</span>
+        <textarea class="add-input cap-input" id="nmInput" rows="1" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" data-1p-ignore data-lpignore="true"></textarea>
+        <!-- one click files it at the right priority: no picking a level, then pressing Add -->
+        <div class="cap-adds">
+          <button type="button" class="cap-add hi" onclick="addNM(3)" title="Add as High (Cmd+Enter)"><span class="pdot"></span>Add High<kbd>&#8984;&#8629;</kbd></button>
+          <button type="button" class="cap-add md" onclick="addNM(2)" title="Add as Med (Enter)"><span class="pdot"></span>Add Med<kbd>&#8629;</kbd></button>
+          <button type="button" class="cap-add lo" onclick="addNM(1)" title="Add as Low (Option+Enter)"><span class="pdot"></span>Add Low<kbd>&#8997;&#8629;</kbd></button>
         </div>
       </div>
 
 
       <div class="sec-head tb-head">
-        <div class="sec-title"><i data-lucide="list-checks"></i> Tasks <span class="count" id="taskCount"></span></div>
+        <div class="sec-title"><i data-lucide="crosshair"></i> Hit List <span class="count" id="taskCount"></span></div>
         <div class="sec-tools">
           <button class="sweep-btn icon-only" id="searchToggle" onclick="toggleSearch()" title="Search tasks"><i data-lucide="search"></i></button>
         </div>
@@ -1592,7 +1596,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v64"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v65"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -2028,9 +2032,9 @@ function findRef(id){var m=S.needleMovers.find(function(x){return x.id===id});if
 function autoGrowInput(el){if(!el)return;el.style.height="auto";el.style.height=Math.min(el.scrollHeight,180)+"px"}
 var capPrio=0;
 function setCapPrio(l){capPrio=l;document.querySelectorAll("#capPrio button").forEach(function(b){b.classList.toggle("on",parseInt(b.dataset.lvl)===l)});var i=document.getElementById("nmInput");if(i&&window.innerWidth>760)try{i.focus()}catch(e){}}
-function addNM(){var inp=document.getElementById("nmInput");var v=inp.value.trim();if(!v)return;var p=parseTags(v);var nid=mid();var lvl=capPrio;
+function addNM(level){var inp=document.getElementById("nmInput");var v=inp.value.trim();if(!v){try{inp.focus()}catch(e){}return}var p=parseTags(v);var nid=mid();var lvl=(level===1||level===2||level===3)?level:2;
   S.needleMovers.push({id:nid,text:(p.text||v),tags:p.tags,done:false,del:false,ts:Date.now(),pin:0,prio:lvl,mtime:Date.now(),duration:1,venture:""});
-  inp.value="";inp.style.height="";save(nid);setCapPrio(0);forceRender();spellFix(nid);
+  inp.value="";inp.style.height="";save(nid);forceRender();spellFix(nid);
   toast(lvl?("Added to "+PRIO[lvl].label):"Added to On Deck","corner-down-left");
   var row=deckRowEl(nid);if(row){row.classList.add("just-added");setTimeout(function(){row.classList.remove("just-added")},1400)}}
 
@@ -3201,7 +3205,8 @@ function switchTab(id){
   document.querySelector(".content").scrollTop=0;
   forceRender();
 }
-document.getElementById("nmInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();addNM()}});
+/* keyboard, no mouse needed: Enter = Med, Cmd/Ctrl+Enter = High, Option/Alt+Enter = Low, Shift+Enter = new line */
+document.getElementById("nmInput").addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;e.preventDefault();addNM(e.metaKey||e.ctrlKey?3:e.altKey?1:2)});
 document.getElementById("nmInput").addEventListener("input",function(){autoGrowInput(this)});
 (function(){var si=document.getElementById("snoteInput");if(si){si.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();addSNote()}});si.addEventListener("input",function(){autoGrowInput(this)})}})();
 document.getElementById("noteInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))addNote()});
