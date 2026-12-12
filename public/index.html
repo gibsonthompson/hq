@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v65"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v68"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1125,6 +1125,51 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .cap-add.md .pdot{background:var(--amb)}.cap-add.md:hover{border-color:var(--amb);background:rgba(245,158,11,.10)}
 .cap-add.lo .pdot{background:var(--cy)}.cap-add.lo:hover{border-color:var(--cy);background:rgba(34,211,238,.10)}
 @media(max-width:760px){.cap-add kbd{display:none}.cap-add{padding:13px 6px;font-size:14px}}
+.pl-hint{display:flex;flex-direction:column;gap:6px}
+.pl-opens{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--grn)}
+.pl-opens b{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:12px}
+.pl-opens svg{width:13px;height:13px}
+.pl-opens.dim{color:var(--dim)}
+.pl-picks{display:flex;flex-wrap:wrap;gap:5px}
+.pl-picks .lf-chip{padding:5px 9px;font-size:12px}
+.vhead-acts{display:flex;gap:8px;align-items:center}
+.vhead-acts .sweep-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px}
+.vhead-acts .sweep-btn svg{width:15px;height:15px}
+@media(max-width:560px){.vhead-acts .sweep-btn span,.vhead-acts .sweep-btn{font-size:0;gap:0}.vhead-acts .sweep-btn svg{width:17px;height:17px}}
+.biz-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
+.biz-empty{grid-column:1/-1;padding:28px;border:1px dashed var(--line2);border-radius:14px;color:var(--dim);text-align:center}
+.biz-card{min-width:0;border:1px solid var(--line);border-top:3px solid var(--bc);border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 7%,transparent),transparent 120px),var(--surface);padding:12px 12px 10px}
+.biz-head{display:flex;align-items:center;gap:7px;margin-bottom:10px;min-width:0}
+.biz-dot{width:9px;height:9px;border-radius:50%;background:var(--bc);flex-shrink:0}
+.biz-name{font-weight:700;font-size:15px;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.biz-pill{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--bc) 16%,transparent);color:var(--bc);white-space:nowrap}
+.biz-pill.bnote{background:rgba(255,255,255,.06);color:var(--dim)}
+.biz-ic{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;border:0;background:none;color:var(--dim2);cursor:pointer;opacity:.7}
+.biz-ic:hover{background:var(--hov);color:var(--tx);opacity:1}
+.biz-ic svg{width:14px;height:14px}
+.biz-in{width:100%;display:block;height:42px;min-height:42px;max-height:180px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--elev);color:var(--tx);font:14px/1.4 inherit;font-family:inherit;resize:none;outline:none}
+.biz-in:focus{border-color:var(--bc)}
+.biz-adds{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0 4px}
+.biz-add{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--tx);font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.biz-add svg{width:14px;height:14px}
+.biz-add.todo svg{color:var(--bc)}
+.biz-add:hover{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 10%,transparent)}
+.biz-add kbd{padding:1px 4px;border-radius:4px;border:1px solid var(--line2);font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--dim2)}
+.biz-sub{font-size:11px;font-weight:700;color:var(--dim2);margin:10px 2px 2px}
+.biz-list{display:flex;flex-direction:column;margin-top:6px}
+.biz-item{display:flex;align-items:flex-start;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line)}
+.biz-item:last-child{border-bottom:0}
+.biz-item .biz-ic{opacity:0;width:24px;height:24px}
+.biz-item:hover .biz-ic{opacity:.75}
+@media(hover:none){.biz-item .biz-ic{opacity:.6}}
+.biz-txt{flex:1;min-width:0;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;padding-top:2px}
+.biz-check{flex-shrink:0;width:18px;height:18px;margin-top:2px;border-radius:5px;border:1.5px solid var(--bc);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.biz-check.on{background:var(--bc);color:#000}.biz-check svg{width:12px;height:12px}
+.biz-nic{width:14px;height:14px;flex-shrink:0;margin-top:4px;color:var(--dim2)}
+.biz-item.done .biz-txt{color:var(--dim2);text-decoration:line-through}
+.biz-donebtn{margin-top:6px;padding:4px 2px;border:0;background:none;color:var(--dim2);font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
+.biz-donebtn:hover{color:var(--tx)}
+.biz-none{font-size:12.5px;color:var(--dim2);padding:6px 2px}
 </style></head>
 <body>
 
@@ -1134,6 +1179,7 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
   <button class="tab-btn active" data-tab="home" onclick="switchTab('home')"><i data-lucide="terminal"></i> Session</button>
   <button class="tab-btn" data-tab="notes" onclick="switchTab('notes')"><i data-lucide="sticky-note"></i> Notes</button>
   <button class="tab-btn" data-tab="projects" onclick="switchTab('projects')"><i data-lucide="folder"></i> Projects</button>
+  <button class="tab-btn" data-tab="biz" onclick="switchTab('biz')"><i data-lucide="briefcase"></i> Businesses</button>
 </div>
   <div class="reminder-strip" id="reminderStrip"></div>
   <div class="tb-right">
@@ -1212,10 +1258,19 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
   </div>
 
   <!-- PROJECTS -->
+  <div class="tab wrap" id="tab-biz">
+    <div class="vhead">
+      <div class="sec-title"><i data-lucide="briefcase"></i> Businesses <span class="count" id="bizCount"></span></div>
+      <div class="vhead-acts"><button class="add-btn" onclick="addBusiness()"><i data-lucide="plus"></i> Business</button></div>
+    </div>
+    <div class="biz-grid" id="bizGrid"></div>
+  </div>
+
   <div class="tab wrap" id="tab-projects">
     <div class="vhead">
       <div class="sec-title"><i data-lucide="folder"></i> Projects</div>
-      <button class="add-btn" onclick="openProjModal()"><i data-lucide="plus"></i> New</button>
+      <div class="vhead-acts"><button class="sweep-btn" onclick="openFixPaths()" title="Point every VS Code link at its real folder"><i data-lucide="folder-search"></i> Fix VS Code Folders</button>
+      <button class="add-btn" onclick="openProjModal()"><i data-lucide="plus"></i> New</button></div>
     </div>
     <div class="proj-grid" id="projGrid"></div>
   </div>
@@ -1227,6 +1282,7 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
   <button class="bn-btn active" data-tab="home" onclick="switchTab('home')"><i data-lucide="terminal"></i>Session</button>
   <button class="bn-btn" data-tab="notes" onclick="switchTab('notes')"><i data-lucide="sticky-note"></i>Notes</button>
   <button class="bn-btn" data-tab="projects" onclick="switchTab('projects')"><i data-lucide="folder"></i>Projects</button>
+  <button class="bn-btn" data-tab="biz" onclick="switchTab('biz')"><i data-lucide="briefcase"></i>Businesses</button>
 </div>
 
 
@@ -1442,6 +1498,8 @@ var S={
   sessionNotes:[],   // {id,text,status:'open'|'done',ts,mtime,del}
   qlinks:[],         // launcher links {id,name,url,group,ts,mtime,del}
   chats:[],          // AI chat links {id,url,title,desc,ts,mtime,del}
+  businesses:[],     // businesses he manages {id,name,color,order,ts,mtime,del}
+  bizItems:[],       // per-business to-dos and notes {id,biz,type:"todo"|"note",text,done,doneAt,ts,mtime,del}
   transactions:[],   // {id,amount,direction:'out'|'in',merchant,category,account,business,type:'personal'|'business',postedDate,note,raw,source,confidence,ts,mtime,del}
   lastReview:null,
   schedCats:null,nci:0,wcalWeekStart:null
@@ -1565,17 +1623,19 @@ function normalizeVAreas(arr){if(!Array.isArray(arr))return[];return arr.map(fun
 function normalizeVentures(arr){if(!Array.isArray(arr))return[];return arr.map(function(v){var ts=(v.ts!=null?v.ts:(v.mtime||1));return{id:v.id||mid(),name:v.name||"",ts:ts,mtime:(v.mtime!=null?v.mtime:ts),del:!!v.del}})}
 function normalizeSNotes(arr){if(!Array.isArray(arr))return[];return arr.map(function(n){var ts=(n.ts!=null?n.ts:(n.mtime||1));return{id:n.id||mid(),text:n.text||"",imgs:(Array.isArray(n.imgs)?n.imgs.filter(function(i){return i&&i.p}).map(function(i){return{p:String(i.p),w:Number(i.w)||0,h:Number(i.h)||0}}):[]),status:(n.status==="done"?"done":"open"),ts:ts,mtime:(n.mtime!=null?n.mtime:ts),del:!!n.del}})}
 function normalizeQLinks(arr){if(!Array.isArray(arr))return[];return arr.map(function(l){var ts=(l.ts!=null?l.ts:(l.mtime||1));return{id:l.id||mid(),name:l.name||"",url:l.url||"",group:l.group||"",icon:l.icon||"",opens:Number(l.opens)||0,dark:(l.dark===true?true:(l.dark===false?false:null)),ts:ts,mtime:(l.mtime!=null?l.mtime:ts),del:!!l.del}})}
+function normalizeBiz(arr){if(!Array.isArray(arr))return[];return arr.map(function(b){var ts=(b.ts!=null?b.ts:(b.mtime||1));return{id:b.id||mid(),name:b.name||"",color:b.color||"",order:(typeof b.order==="number"?b.order:ts),ts:ts,mtime:(b.mtime!=null?b.mtime:ts),del:!!b.del}})}
+function normalizeBItems(arr){if(!Array.isArray(arr))return[];return arr.map(function(x){var ts=(x.ts!=null?x.ts:(x.mtime||1));return{id:x.id||mid(),biz:x.biz||"",type:(x.type==="note"?"note":"todo"),text:x.text||"",done:!!x.done,doneAt:x.doneAt||null,ts:ts,mtime:(x.mtime!=null?x.mtime:ts),del:!!x.del}})}
 function normalizeChats(arr){if(!Array.isArray(arr))return[];return arr.map(function(c){var ts=(c.ts!=null?c.ts:(c.mtime||1));return{id:c.id||mid(),url:c.url||"",title:c.title||"",desc:c.desc||"",ts:ts,mtime:(c.mtime!=null?c.mtime:ts),del:!!c.del}})}
 function normalizeTxn(arr){if(!Array.isArray(arr))return[];return arr.map(function(t){var ts=(t.ts!=null?t.ts:(t.mtime||1));return{id:t.id||mid(),amount:(Math.round((Number(t.amount)||0)*100)/100),direction:(t.direction==="in"?"in":"out"),merchant:t.merchant||"",category:t.category||"Other",account:t.account||"",sender:t.sender||"",business:(t.business||""),type:(/bus/i.test(String(t.type))?"business":"personal"),postedDate:(t.postedDate||null),note:t.note||"",raw:t.raw||"",source:(t.source==="manual"?"manual":"sms"),confidence:(t.confidence==null?null:Number(t.confidence)),del:!!t.del,ts:ts,mtime:(t.mtime!=null?t.mtime:ts)}})}
 
 function loadLocal(){try{var d=localStorage.getItem("hq_d");if(d){var p=JSON.parse(d);
   S.rhythm=p.rhythm||S.rhythm;S.goals=normalizeGoals(p.goals);S.needleMovers=normalizeNM(p.needleMovers);
   S.notes=normalizeNotes(p.notes);S.projects=normalizeProjects(p.projects);S.calendarEvents=normalizeEvents(p.calendarEvents);
-  S.captures=normalizeCaptures(p.captures);S.reminders=normalizeReminders(p.reminders);S.visionAreas=normalizeVAreas(p.visionAreas);S.ventures=normalizeVentures(p.ventures||[]);S.sessionNotes=normalizeSNotes(p.sessionNotes);S.qlinks=normalizeQLinks(p.qlinks||[]);S.chats=normalizeChats(p.chats||[]);S.transactions=normalizeTxn(p.transactions||[]);S.lastReview=p.lastReview||null;S.schedCats=p.schedCats||null;S.nci=p.nci||0}
+  S.captures=normalizeCaptures(p.captures);S.reminders=normalizeReminders(p.reminders);S.visionAreas=normalizeVAreas(p.visionAreas);S.ventures=normalizeVentures(p.ventures||[]);S.sessionNotes=normalizeSNotes(p.sessionNotes);S.qlinks=normalizeQLinks(p.qlinks||[]);S.chats=normalizeChats(p.chats||[]);S.businesses=normalizeBiz(p.businesses||[]);S.bizItems=normalizeBItems(p.bizItems||[]);S.transactions=normalizeTxn(p.transactions||[]);S.lastReview=p.lastReview||null;S.schedCats=p.schedCats||null;S.nci=p.nci||0}
   var i=localStorage.getItem("hq_i");if(i)S.images=normalizeImages(JSON.parse(i))}catch(e){}}
 function pruneLocalBackups(keepN){try{var keys=Object.keys(localStorage).filter(function(k){return k.indexOf("hq_bak_")===0}).sort();var drop=keys.slice(0,Math.max(0,keys.length-(keepN||1)));drop.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});return drop.length}catch(e){return 0}}
 function saveLocal(){
-  var main=JSON.stringify({rhythm:S.rhythm,goals:S.goals,needleMovers:S.needleMovers,notes:S.notes,projects:S.projects,calendarEvents:S.calendarEvents,captures:S.captures,reminders:S.reminders,visionAreas:S.visionAreas,ventures:S.ventures,sessionNotes:S.sessionNotes,qlinks:S.qlinks,chats:S.chats,lastReview:S.lastReview,schedCats:S.schedCats,nci:S.nci});
+  var main=JSON.stringify({rhythm:S.rhythm,goals:S.goals,needleMovers:S.needleMovers,notes:S.notes,projects:S.projects,calendarEvents:S.calendarEvents,captures:S.captures,reminders:S.reminders,visionAreas:S.visionAreas,ventures:S.ventures,sessionNotes:S.sessionNotes,qlinks:S.qlinks,chats:S.chats,businesses:S.businesses,bizItems:S.bizItems,lastReview:S.lastReview,schedCats:S.schedCats,nci:S.nci});
   /* The task data MUST persist. If browser storage is full (photos or old
      snapshots), free space and retry so an edit can never be silently lost. */
   try{localStorage.setItem("hq_d",main)}
@@ -1596,7 +1656,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v65"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v68"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -1609,7 +1669,7 @@ var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');
      - a local snapshot is kept automatically, once per day
    ============================================================ */
 function live(arr){return (arr||[]).filter(function(x){return x&&!x.del})}
-function dataCount(o){var n=0;["goals","needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","qlinks","chats"].forEach(function(k){if(Array.isArray(o[k]))n+=live(o[k]).length});return n}
+function dataCount(o){var n=0;["goals","needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","qlinks","chats","businesses","bizItems"].forEach(function(k){if(Array.isArray(o[k]))n+=live(o[k]).length});return n}
 function backupLocal(tag){try{var snap=localStorage.getItem("hq_d");if(!snap)return;localStorage.setItem("hq_bak_"+(tag||Date.now()),snap);var b=Object.keys(localStorage).filter(function(k){return k.indexOf("hq_bak_")===0}).sort();while(b.length>4)localStorage.removeItem(b.shift())}catch(e){}}
 /* automatic daily snapshot, so there is always a restore path */
 function autoBackup(){try{var k="hq_bak_day_"+todayStr();if(!localStorage.getItem(k)&&dataCount(S)>0){backupLocal("day_"+todayStr());pruneLocalBackups(2)}}catch(e){}}
@@ -1633,9 +1693,9 @@ function setSync(state){syncState=state;
   var c={ok:"var(--grn)",saving:"var(--amb)",err:"var(--red)",local:"var(--red)"}[state]||"var(--dim2)";el.style.background=c;
   el.title={ok:"Synced"+(lastSynced?" · "+new Date(lastSynced).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):""),saving:"Syncing…",err:"SYNC ERROR, tap to retry",local:"NOT SYNCING"}[state]||""}
 
-function listFor(kind){return {mover:"needleMovers",note:"notes",project:"projects",event:"calendarEvents",capture:"captures",image:"images",goal:"goals",reminder:"reminders",varea:"visionAreas",venture:"ventures",snote:"sessionNotes",txn:"transactions",qlink:"qlinks",chat:"chats"}[kind]}
-function kindOf(listName){return {needleMovers:"mover",notes:"note",projects:"project",calendarEvents:"event",captures:"capture",images:"image",goals:"goal",reminders:"reminder",visionAreas:"varea",ventures:"venture",sessionNotes:"snote",transactions:"txn",qlinks:"qlink",chats:"chat"}[listName]}
-function findAny(id){var L=["needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","ventures","sessionNotes","transactions","qlinks","chats","goals"];
+function listFor(kind){return {mover:"needleMovers",note:"notes",project:"projects",event:"calendarEvents",capture:"captures",image:"images",goal:"goals",reminder:"reminders",varea:"visionAreas",venture:"ventures",snote:"sessionNotes",txn:"transactions",qlink:"qlinks",chat:"chats",biz:"businesses",bitem:"bizItems"}[kind]}
+function kindOf(listName){return {needleMovers:"mover",notes:"note",projects:"project",calendarEvents:"event",captures:"capture",images:"image",goals:"goal",reminders:"reminder",visionAreas:"varea",ventures:"venture",sessionNotes:"snote",transactions:"txn",qlinks:"qlink",chats:"chat",businesses:"biz",bizItems:"bitem"}[listName]}
+function findAny(id){var L=["needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","ventures","sessionNotes","transactions","qlinks","chats","businesses","bizItems","goals"];
   for(var i=0;i<L.length;i++){var a=S[L[i]]||[];for(var j=0;j<a.length;j++){if(a[j]&&a[j].id===id)return{item:a[j],kind:kindOf(L[i]),parent:null}}}
   for(var g=0;g<(S.goals||[]).length;g++){var st=S.goals[g].steps||[];for(var k=0;k<st.length;k++){if(st[k].id===id)return{item:st[k],kind:"step",parent:S.goals[g].id}}}
   return null}
@@ -1674,7 +1734,7 @@ function pushNewer(remoteRows,cb){
     if(r&&!((item.mtime||0)>rm))return;      /* cloud is same or newer, leave it */
     rows.push({id:item.id,user_key:"gibson",kind:kind,parent:parent,deleted:!!item.del,data:JSON.parse(JSON.stringify(item))});
   }
-  ["needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","ventures","sessionNotes","transactions","qlinks","chats"].forEach(function(L){
+  ["needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","ventures","sessionNotes","transactions","qlinks","chats","businesses","bizItems"].forEach(function(L){
     (S[L]||[]).forEach(function(x){consider(x,kindOf(L),null)})});
   (S.goals||[]).forEach(function(g){if(!g||!g.id)return;
     consider({id:g.id,title:g.title,why:g.why,cat:g.cat,target:g.target,created:g.created,archived:g.archived,mtime:g.mtime,del:g.del},"goal",null);
@@ -1700,7 +1760,7 @@ var lastSig="";
 function stateSignature(){
   var parts=[];
   function add(a){(a||[]).forEach(function(x){if(x&&x.id)parts.push(x.id+":"+(x.mtime||0)+":"+(x.del?1:0))})}
-  add(S.needleMovers);add(S.notes);add(S.projects);add(S.calendarEvents);add(S.captures);add(S.images);add(S.reminders);add(S.visionAreas);add(S.ventures);add(S.sessionNotes);add(S.transactions);add(S.qlinks);add(S.chats);
+  add(S.needleMovers);add(S.notes);add(S.projects);add(S.calendarEvents);add(S.captures);add(S.images);add(S.reminders);add(S.visionAreas);add(S.ventures);add(S.sessionNotes);add(S.transactions);add(S.qlinks);add(S.chats);add(S.businesses);add(S.bizItems);
   (S.goals||[]).forEach(function(g){if(!g||!g.id)return;parts.push(g.id+":"+(g.mtime||0)+":"+(g.del?1:0));add(g.steps)});
   parts.sort();
   return parts.join("|");
@@ -1712,10 +1772,10 @@ function applyRows(rows){
      2. local copy modified more recently -> keep the local copy
      3. item exists here but has no row   -> keep it and upload it */
   var prev={needleMovers:S.needleMovers||[],notes:S.notes||[],projects:S.projects||[],
-            calendarEvents:S.calendarEvents||[],captures:S.captures||[],images:S.images||[],reminders:S.reminders||[],visionAreas:S.visionAreas||[],ventures:S.ventures||[],sessionNotes:S.sessionNotes||[],transactions:S.transactions||[],qlinks:S.qlinks||[],chats:S.chats||[],goals:S.goals||[]};
+            calendarEvents:S.calendarEvents||[],captures:S.captures||[],images:S.images||[],reminders:S.reminders||[],visionAreas:S.visionAreas||[],ventures:S.ventures||[],sessionNotes:S.sessionNotes||[],transactions:S.transactions||[],qlinks:S.qlinks||[],chats:S.chats||[],businesses:S.businesses||[],bizItems:S.bizItems||[],goals:S.goals||[]};
   var prevSteps={};(prev.goals||[]).forEach(function(g){(g.steps||[]).forEach(function(st){prevSteps[st.id]={step:st,goalId:g.id}})});
   var goals={},goalOrder=[],steps=[],seen={};
-  var next={needleMovers:[],notes:[],projects:[],calendarEvents:[],captures:[],images:[],reminders:[],visionAreas:[],ventures:[],sessionNotes:[],transactions:[],qlinks:[],chats:[]};
+  var next={needleMovers:[],notes:[],projects:[],calendarEvents:[],captures:[],images:[],reminders:[],visionAreas:[],ventures:[],sessionNotes:[],transactions:[],qlinks:[],chats:[],businesses:[],bizItems:[]};
   function choose(r){
     var d=r.data||{};d.id=r.id;d.del=!!r.deleted;
     var lh=findAny(r.id);
@@ -1730,7 +1790,7 @@ function applyRows(rows){
     else{var L=listFor(r.kind);if(L&&next[L])next[L].push(d)}
   });
   var reupload=[];
-  ["needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","ventures","sessionNotes","transactions","qlinks","chats"].forEach(function(L){
+  ["needleMovers","notes","projects","calendarEvents","captures","images","reminders","visionAreas","ventures","sessionNotes","transactions","qlinks","chats","businesses","bizItems"].forEach(function(L){
     (prev[L]||[]).forEach(function(x){if(x&&x.id&&!seen[x.id]){next[L].push(x);reupload.push(x.id)}})});
   (prev.goals||[]).forEach(function(g){if(g&&g.id&&!seen[g.id]){var c=g;c.steps=[];goals[g.id]=c;goalOrder.push(g.id);reupload.push(g.id)}});
   Object.keys(prevSteps).forEach(function(sid){if(!seen[sid]){var e=prevSteps[sid];e.step.__parent=e.goalId;steps.push(e.step);reupload.push(sid)}});
@@ -1747,6 +1807,7 @@ function applyRows(rows){
   S.transactions=normalizeTxn(next.transactions);
   S.qlinks=normalizeQLinks(next.qlinks);
   S.chats=normalizeChats(next.chats);
+  S.businesses=normalizeBiz(next.businesses);S.bizItems=normalizeBItems(next.bizItems);
   S.images=normalizeImages(next.images);
   S.goals=normalizeGoals(goalOrder.map(function(k){return goals[k]}));
   /* backfill: anything that arrived without a ts now has one, and it is
@@ -2102,6 +2163,7 @@ function R(){
   if(activeTab==="home"){renderLaunchpad();renderChats();renderTags();renderBoard();renderDone();renderSNotes()}
   else if(activeTab==="notes")renderNotes();
   else if(activeTab==="projects")renderProjects();
+  else if(activeTab==="biz")renderBiz();
   icons();
   lastSig=stateSignature();
 }
@@ -2177,6 +2239,78 @@ function rmReminder(id){
 
 
 /* ===== SESSION NOTES (recent work + what's still open to test) ===== */
+
+/* ---- Businesses ----
+   One card per business he manages (JB Lawn, Greenline, Toro...). Each card has
+   one box: Enter adds a to-do, Cmd/Ctrl+Enter adds a note (or the two buttons).
+   To-dos check off (done ones tuck away under "N done"), notes stay with a copy
+   button. Items are their own synced rows (kind "bitem"), businesses are kind "biz". */
+var BIZ_COLORS=["#22c55e","#84cc16","#ef4444","#f97316","#3b82f6","#06b6d4","#a855f7","#eab308","#ec4899","#14b8a6"];
+var bizShowDone={};
+function bizList(){return live(S.businesses).slice().sort(function(a,b){return (a.order-b.order)||String(a.name).localeCompare(String(b.name))})}
+function bizItemsFor(id){return live(S.bizItems).filter(function(x){return x.biz===id})}
+function bizColor(b,i){return b.color||BIZ_COLORS[i%BIZ_COLORS.length]}
+function renderBiz(){var g=document.getElementById("bizGrid");if(!g)return;var list=bizList();
+  var openTodos=live(S.bizItems).filter(function(x){return x.type==="todo"&&!x.done&&list.some(function(b){return b.id===x.biz})}).length;
+  document.getElementById("bizCount").textContent=list.length?(openTodos+" open"):"";
+  if(!list.length){g.innerHTML='<div class="biz-empty">Add the businesses you manage. Each one gets its own to-dos and notes.</div>';return}
+  /* keep whatever is being typed when the grid redraws */
+  var drafts={};g.querySelectorAll(".biz-in").forEach(function(t){if(t.value)drafts[t.getAttribute("data-b")]=t.value});
+  var focused=document.activeElement&&document.activeElement.classList.contains("biz-in")?document.activeElement.getAttribute("data-b"):null;
+  g.innerHTML=list.map(function(b,i){var c=bizColor(b,i),its=bizItemsFor(b.id);
+    var todos=its.filter(function(x){return x.type==="todo"&&!x.done}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    var done=its.filter(function(x){return x.type==="todo"&&x.done}).sort(function(a,b){return (b.doneAt||0)-(a.doneAt||0)});
+    var notes=its.filter(function(x){return x.type==="note"}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    var h='<div class="biz-card" data-b="'+b.id+'" style="--bc:'+c+'">'+
+      '<div class="biz-head"><span class="biz-dot"></span><span class="biz-name">'+esc(b.name)+'</span>'+
+        '<span class="biz-pill">'+todos.length+' to-do'+(todos.length===1?'':'s')+'</span>'+(notes.length?'<span class="biz-pill bnote">'+notes.length+' note'+(notes.length===1?'':'s')+'</span>':'')+
+        '<button class="biz-ic" data-act="rename" title="Rename"><i data-lucide="pencil"></i></button><button class="biz-ic" data-act="remove" title="Remove business"><i data-lucide="trash-2"></i></button></div>'+
+      '<textarea class="biz-in" data-b="'+b.id+'" rows="1" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Type, then Enter for a to-do"></textarea>'+
+      '<div class="biz-adds"><button class="biz-add todo" data-act="todo"><i data-lucide="square-check"></i>Add To-Do<kbd>&#8629;</kbd></button><button class="biz-add bnote" data-act="note"><i data-lucide="sticky-note"></i>Add Note<kbd>&#8984;&#8629;</kbd></button></div>';
+    if(todos.length)h+='<div class="biz-list">'+todos.map(function(x){return '<div class="biz-item todo" data-i="'+x.id+'"><button class="biz-check" data-act="check" title="Done"></button><span class="biz-txt">'+esc(x.text)+'</span><button class="biz-ic" data-act="copy" title="Copy"><i data-lucide="copy"></i></button><button class="biz-ic" data-act="edit" title="Edit"><i data-lucide="pencil"></i></button><button class="biz-ic" data-act="del" title="Delete"><i data-lucide="x"></i></button></div>'}).join("")+'</div>';
+    if(notes.length)h+='<div class="biz-sub">Notes</div><div class="biz-list">'+notes.map(function(x){return '<div class="biz-item bnote" data-i="'+x.id+'"><i data-lucide="sticky-note" class="biz-nic"></i><span class="biz-txt">'+esc(x.text)+'</span><button class="biz-ic" data-act="copy" title="Copy"><i data-lucide="copy"></i></button><button class="biz-ic" data-act="edit" title="Edit"><i data-lucide="pencil"></i></button><button class="biz-ic" data-act="del" title="Delete"><i data-lucide="x"></i></button></div>'}).join("")+'</div>';
+    if(done.length){h+='<button class="biz-donebtn" data-act="showdone">'+(bizShowDone[b.id]?'Hide':'Show')+' '+done.length+' done</button>';
+      if(bizShowDone[b.id])h+='<div class="biz-list done">'+done.map(function(x){return '<div class="biz-item todo done" data-i="'+x.id+'"><button class="biz-check on" data-act="check" title="Not done"><i data-lucide="check"></i></button><span class="biz-txt">'+esc(x.text)+'</span><button class="biz-ic" data-act="del" title="Delete"><i data-lucide="x"></i></button></div>'}).join("")+'</div>'}
+    if(!todos.length&&!notes.length&&!done.length)h+='<div class="biz-none">Nothing yet.</div>';
+    return h+'</div>'}).join("");
+  bizBalance();
+  g.querySelectorAll(".biz-in").forEach(function(t){var id=t.getAttribute("data-b");if(drafts[id])t.value=drafts[id];bizGrow(t);if(focused===id){t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
+  icons()}
+function bizGrow(t){if(!t.value){t.style.height="";return}autoGrowInput(t)}
+/* no card alone on the last row: leftovers share the row's full width */
+function bizBalance(){var g=document.getElementById("bizGrid");if(!g)return;var cards=[].slice.call(g.querySelectorAll(".biz-card"));if(!cards.length)return;
+  var w=g.clientWidth,cols=w>=1500?4:w>=1050?3:w>=640?2:1,span=12/cols;
+  cards.forEach(function(c){c.style.gridColumn="span "+span});
+  var r=cards.length%cols;if(r&&cols>1){var sp=12/r;cards.slice(cards.length-r).forEach(function(c){c.style.gridColumn="span "+sp})}}
+var bizBalT=null;window.addEventListener("resize",function(){if(activeTab!=="biz")return;clearTimeout(bizBalT);bizBalT=setTimeout(bizBalance,80)});
+function addBizItem(bizId,type){var t=document.querySelector('.biz-in[data-b="'+bizId+'"]');if(!t)return;var v=t.value.trim();if(!v){t.focus();return}
+  var now=Date.now(),id=mid();S.bizItems.push({id:id,biz:bizId,type:type,text:v,done:false,doneAt:null,ts:now,mtime:now,del:false});save(id);
+  t.value="";bizGrow(t);renderBiz();lastSig=stateSignature();spellFix(id);
+  var nt=document.querySelector('.biz-in[data-b="'+bizId+'"]');if(nt)nt.focus()}
+function bizItem(id){return S.bizItems.find(function(x){return x.id===id})}
+function addBusiness(){uiPrompt("New business","",{message:"A business you manage, e.g. JB Lawn Care."}).then(function(v){if(v==null)return;v=v.trim();if(!v)return;
+  var now=Date.now(),id=mid(),mx=bizList().reduce(function(m,b){return Math.max(m,b.order||0)},0);
+  S.businesses.push({id:id,name:v,color:"",order:mx+10,ts:now,mtime:now,del:false});save(id);renderBiz();lastSig=stateSignature();
+  setTimeout(function(){var t=document.querySelector('.biz-in[data-b="'+id+'"]');if(t)t.focus()},50)})}
+document.addEventListener("click",function(e){var grid=document.getElementById("bizGrid");if(!grid||!grid.contains(e.target))return;
+  var btn=e.target.closest("[data-act]");if(!btn)return;var card=btn.closest(".biz-card");if(!card)return;var bid=card.getAttribute("data-b"),act=btn.getAttribute("data-act");
+  var row=btn.closest(".biz-item"),iid=row&&row.getAttribute("data-i"),it=iid&&bizItem(iid);
+  if(act==="todo"||act==="note"){addBizItem(bid,act);return}
+  if(act==="showdone"){bizShowDone[bid]=!bizShowDone[bid];renderBiz();return}
+  if(act==="rename"){var b=S.businesses.find(function(x){return x.id===bid});uiPrompt("Rename business",b.name).then(function(v){if(v==null)return;v=v.trim();if(!v)return;b.name=v;touch(b);save(b.id);renderBiz();lastSig=stateSignature()});return}
+  if(act==="remove"){var b2=S.businesses.find(function(x){return x.id===bid});tomb(bid);renderBiz();lastSig=stateSignature();
+    toast("Removed "+b2.name+" · tap to undo","trash-2",function(){var g=findAny(bid);if(g){g.item.del=false;g.item.mtime=Date.now();saveLocal();pushItem(bid);renderBiz();lastSig=stateSignature()}});return}
+  if(!it)return;
+  if(act==="check"){it.done=!it.done;it.doneAt=it.done?Date.now():null;touch(it);save(it.id);renderBiz();lastSig=stateSignature();
+    if(it.done)toast("Done · tap to undo","check",function(){it.done=false;it.doneAt=null;touch(it);save(it.id);renderBiz();lastSig=stateSignature()});return}
+  if(act==="copy"){copyText(it.text||"",btn);return}
+  if(act==="edit"){uiPrompt(it.type==="note"?"Edit note":"Edit to-do",it.text,{multiline:true,spell:true}).then(function(v){if(v==null)return;v=v.trim();if(!v)return;it.text=v;touch(it);save(it.id);renderBiz();lastSig=stateSignature();spellFix(it.id)});return}
+  if(act==="del"){tomb(it.id);renderBiz();lastSig=stateSignature();
+    toast("Deleted · tap to undo","trash-2",function(){var g=findAny(iid);if(g){g.item.del=false;g.item.mtime=Date.now();saveLocal();pushItem(iid);renderBiz();lastSig=stateSignature()}})}});
+/* Enter = to-do, Cmd/Ctrl+Enter = note, Shift+Enter = new line */
+document.addEventListener("keydown",function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("biz-in"))return;
+  if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;e.preventDefault();addBizItem(t.getAttribute("data-b"),(e.metaKey||e.ctrlKey)?"note":"todo")});
+document.addEventListener("input",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("biz-in"))bizGrow(e.target)});
 /* ---- Auto spelling cleanup ----
    Typing: the browser underlines misspellings and the Mac/iPhone's own
    autocorrect works in the task and note boxes.
@@ -2204,7 +2338,7 @@ function spellFix(id){if(!spellOn()||!navigator.onLine)return;var g=findAny(id);
       var shown=j.changes.slice(0,3).map(function(c){return (c.from||"(none)")+" → "+(c.to||"(removed)")}).join(", ")+(j.changes.length>3?" +"+(j.changes.length-3)+" more":"");
       toast("Fixed: "+shown+" · tap to undo","spell-check",function(){var u=findAny(id);if(u&&u.item.text===j.text){u.item.text=orig;touch(u.item);save(id);spellRedraw(id)}})})
     .catch(function(){})}
-function spellRedraw(id){lastSig=stateSignature();if(activeTab==="home"){if(S.sessionNotes.some(function(n){return n.id===id}))renderSNotes();else forceRender()}}
+function spellRedraw(id){lastSig=stateSignature();if(activeTab==="biz"){renderBiz();return}if(activeTab==="home"){if(S.sessionNotes.some(function(n){return n.id===id}))renderSNotes();else forceRender()}}
 function addSNote(){
   var inp=document.getElementById("snoteInput");if(!inp)return;var v=inp.value.trim();
   if(!v&&!snPending.length)return;
@@ -2568,7 +2702,15 @@ function resolveCode(v){v=String(v||"").trim().replace(/^["']|["']$/g,"");if(!v)
   if(/^(\/|~\/)/.test(v))return pathToCode(v);
   var gh=v.match(/vscode\.dev\/github\/([^\/\s]+)\/([^\/\s#?]+)/i)||v.match(/github\.com[\/:]([^\/\s]+)\/([^\/\s#?]+)/i);
   var name=gh?gh[2]:v.split("/").filter(Boolean).pop();name=String(name||"").replace(/\.git$/i,"").trim();
-  if(!name)return"";return pathToCode(codeRoot()+"/"+name)}
+  if(!name)return"";
+  var known=knownCodeFolders().filter(function(f){return baseName(f).toLowerCase()===name.toLowerCase()});
+  if(known.length)return pathToCode(known[0]);
+  return pathToCode(codeRoot()+"/"+name)}
+/* every real folder SESH already knows about: the VS Code apps plus VS Code links inside projects */
+function knownCodeFolders(){var out=[];
+  live(S.qlinks).forEach(function(l){var u=normUrl(l.url);if(isCode(u))out.push(codePath(u))});
+  live(S.projects).forEach(function(p){(p.links||[]).forEach(function(l){var u=normUrl(l.url);if(isCode(u))out.push(codePath(u))})});
+  return out.filter(function(f,i,a){return f&&a.indexOf(f)===i})}
 function isPathish(v){return /^\s*["']?(\/|~\/|vscode(-insiders)?:|file:\/\/|(https?:\/\/)?(insiders\.)?vscode\.dev\/github\/)/i.test(String(v||""))}
 /* When he pastes a real folder path, learn where his projects live, and point
    the starter VS Code links (which were a guess) at the same place. */
@@ -2700,7 +2842,7 @@ var LINK_SEED=[
 ];
 function sameSite(a,b){return normUrl(a).replace(/\/+$/,"").toLowerCase()===normUrl(b).replace(/\/+$/,"").toLowerCase()}
 function seedCodeLinks(){if(!cloudOk)return;var t=Date.now(),n=0;
-  var rows=CODE_SEED.map(function(r){return [r.at(0),r.at(1),pathToCode(codeRoot()+"/"+r.at(2)),"VS Code"]}).concat(LINK_SEED);
+  var rows=LINK_SEED; /* VS Code links live inside each project now (v67), no starter VS Code folder */
   rows.forEach(function(r,i){var id=r.at(0),url=r.at(2);if(findAny(id))return;
     if(live(S.qlinks).some(function(l){return sameSite(l.url,url)}))return;
     S.qlinks.push({id:id,name:r.at(1),url:url,group:r.at(3),icon:r.at(4)||"",ts:t+i,mtime:t+i,del:false});pushItem(id);n++});
@@ -2755,7 +2897,11 @@ function renameFolder(){var g=lpOpenFolder;if(g==null||!lpEdit)return;
 var FIX_CMD="find ~ -maxdepth 4 -type d -name .git -not -path '*/node_modules/*' -not -path '*/Library/*' -not -path '*/.Trash/*' 2>/dev/null | sed 's#/\\.git$##'";
 var fixPick={},fixAdd={};
 function isCodeFolder(g){return linksIn(g).length>0&&linksIn(g).every(function(l){return isCode(normUrl(l.url))})}
-function codeLinks(){return live(S.qlinks).filter(function(l){return isCode(normUrl(l.url))})}
+/* every VS Code link SESH has: inside projects (main home now) plus any left in Apps */
+function codeLinks(){var out=[];
+  live(S.projects).forEach(function(p){(p.links||[]).forEach(function(l){if(isCode(normUrl(l.url)))out.push({id:p.id+":"+l.id,name:p.title+(l.label&&!/^vs ?code$/i.test(l.label)?" · "+l.label:""),url:l.url,apply:function(u){l.url=u;touch(p);save(p.id)}})})});
+  live(S.qlinks).forEach(function(l){if(isCode(normUrl(l.url)))out.push({id:l.id,name:l.name,url:l.url,apply:function(u){l.url=u;touch(l);save(l.id)}})});
+  return out}
 function fixFolders(){return (document.getElementById("fixPaste").value||"").split(/\r?\n/).map(function(x){return x.trim().replace(/^["']|["']$/g,"").replace(/\/\.git\/?$/,"").replace(/\/+$/,"")}).filter(function(x){return /^\/(Users|home)\//.test(x)}).filter(function(x,i,a){return a.indexOf(x)===i})}
 function baseName(p){return String(p||"").split("/").filter(Boolean).pop()||""}
 /* copies in Downloads or numbered "name 2" folders are usually stale, so the real one wins */
@@ -2767,14 +2913,14 @@ function fixMatches(l,folders){var cur=codePath(normUrl(l.url)),key=baseName(cur
   return{keep:false,opts:same.sort(function(a,b){return folderScore(a)-folderScore(b)})}}
 function renderFixResults(){var box=document.getElementById("fixResults"),folders=fixFolders(),ls=codeLinks();
   if(!folders.length){box.innerHTML=document.getElementById("fixPaste").value.trim()?'<div class="fix-empty">No project folders in what you pasted. Paste the lines that start with /Users/.</div>':'';document.getElementById("fixSave").disabled=true;return}
-  var used={},h='<div class="fix-sub">Your VS Code Links</div>';
+  var used={},h='<div class="fix-sub">Your VS Code Projects</div>';
   ls.forEach(function(l){var m=fixMatches(l,folders),cur=codePath(normUrl(l.url));
     if(m.keep){used[cur]=1;(m.holds||[]).forEach(function(f){used[f]=1});h+='<div class="fix-row ok"><span class="fix-nm">'+esc(l.name)+'</span><span class="fix-st"><i data-lucide="check"></i> Already right</span></div>';return}
     if(!m.opts.length){h+='<div class="fix-row miss"><span class="fix-nm">'+esc(l.name)+'</span><span class="fix-st">No folder named <b>'+esc(baseName(cur))+'</b> found, left as is. Edit it to pick one.</span></div>';return}
     if(!fixPick[l.id]||m.opts.indexOf(fixPick[l.id])<0)fixPick[l.id]=m.opts[0];used[fixPick[l.id]]=1;
     h+='<div class="fix-row new"><span class="fix-nm">'+esc(l.name)+'</span><div class="fix-opts">'+m.opts.map(function(o){return '<button type="button" class="lf-chip'+(fixPick[l.id]===o?" on":"")+'" data-l="'+l.id+'" data-p="'+esc(o)+'">'+esc(shortPathFor(o))+'</button>'}).join("")+'</div></div>'});
   var extra=folders.filter(function(f){return !used[f]&&!ls.some(function(l){return codePath(normUrl(l.url))===f})});
-  if(extra.length){h+='<div class="fix-sub">Also Found (Tap To Add)</div><div class="fix-opts">'+extra.map(function(f){return '<button type="button" class="lf-chip'+(fixAdd[f]?" on":"")+'" data-add="'+esc(f)+'">'+(fixAdd[f]?'<i data-lucide="check"></i>':'<i data-lucide="plus"></i>')+esc(baseName(f))+'</button>'}).join("")+'</div>'}
+  if(extra.length&&false){h+='<div class="fix-sub">Also Found (Tap To Add)</div><div class="fix-opts">'+extra.map(function(f){return '<button type="button" class="lf-chip'+(fixAdd[f]?" on":"")+'" data-add="'+esc(f)+'">'+(fixAdd[f]?'<i data-lucide="check"></i>':'<i data-lucide="plus"></i>')+esc(baseName(f))+'</button>'}).join("")+'</div>'}
   box.innerHTML=h;document.getElementById("fixSave").disabled=false;
   box.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){fixPick[b.getAttribute("data-l")]=b.getAttribute("data-p");renderFixResults()}});
   box.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-add");fixAdd[f]=!fixAdd[f];renderFixResults()}});
@@ -2782,10 +2928,9 @@ function renderFixResults(){var box=document.getElementById("fixResults"),folder
 function shortPathFor(p){var m=String(p).match(/^\/(Users|home)\/[^\/]+/);return m?"~"+p.slice(m[0].length):p}
 function openFixPaths(){if(lpOpenFolder!=null)closeFolder();fixPick={};fixAdd={};document.getElementById("fixCmd").textContent=FIX_CMD;document.getElementById("fixPaste").value="";renderFixResults();openModal("fixModal");setTimeout(function(){try{document.getElementById("fixPaste").focus()}catch(e){}},120)}
 function saveFixPaths(){var folders=fixFolders();if(!folders.length)return;var n=0,a=0;
-  codeLinks().forEach(function(l){var p=fixPick[l.id];if(!p)return;var u=pathToCode(p);if(u!==l.url){l.url=u;touch(l);save(l.id);n++}});
-  Object.keys(fixAdd).forEach(function(f){if(!fixAdd[f])return;var t=Date.now(),id=mid();S.qlinks.push({id:id,name:niceName(pathToCode(f)),url:pathToCode(f),group:"VS Code",icon:"",opens:0,dark:null,ts:t,mtime:t,del:false});save(id);a++});
+  codeLinks().forEach(function(l){var p=fixPick[l.id];if(!p)return;var u=pathToCode(p);if(u!==l.url){l.apply(u);n++}});
   var home=(folders[0].match(/^\/(Users|home)\/[^\/]+/)||[])[0];if(home)try{localStorage.setItem("sesh_home",home)}catch(e){}
-  closeModal("fixModal");renderLaunchpad();lastSig=stateSignature();
+  closeModal("fixModal");renderLaunchpad();if(activeTab==="projects")R();lastSig=stateSignature();
   toast(n||a?("Updated "+n+" link"+(n===1?"":"s")+(a?(", added "+a):"")):"Everything already points at the right folders","check")}
 (function(){var t=document.getElementById("fixPaste");if(t)t.addEventListener("input",renderFixResults)})();
 /* Folder chips. "New Folder" turns into a small text box right there. */
@@ -2995,11 +3140,20 @@ function plPreview(row){var inp=row.querySelector(".pl-url"),v=inp.value;
   inp.placeholder=code?"Project folder, or just its name":"Paste a web address";
   row.querySelector(".pl-label").placeholder=u?niceName(u):"Name (optional)";
   row.querySelector(".pl-ic").innerHTML=appIcon({url:u||(code?"vscode://file/x":""),name:row.querySelector(".pl-label").value||niceName(u)||"?"},"mini");
-  row.title=code&&u?("Opens "+shortPath(codePath(u))+" in VS Code"):""}
+  row.title=code&&u?("Opens "+shortPath(codePath(u))+" in VS Code"):"";
+  var hint=row.querySelector(".pl-hint");
+  if(!code){hint.innerHTML="";hint.style.display="none";return}
+  hint.style.display="";
+  var picks=knownCodeFolders().map(function(f){return {f:f,n:(live(S.qlinks).find(function(l){return isCode(normUrl(l.url))&&codePath(normUrl(l.url))===f})||{}).name||baseName(f)}});
+  var cur=u?codePath(u):"";
+  hint.innerHTML=(u?'<div class="pl-opens"><i data-lucide="code"></i>Opens <b>'+esc(shortPath(cur))+'</b> in VS Code</div>':'<div class="pl-opens dim">Paste the folder path, or tap one of your projects:</div>')+
+    (picks.length?'<div class="pl-picks">'+picks.map(function(x){return '<button type="button" class="lf-chip'+(x.f===cur?" on":"")+'" data-f="'+esc(x.f)+'" title="'+esc(shortPath(x.f))+'">'+esc(x.n)+'</button>'}).join("")+'</div>':'');
+  hint.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-f");inp.value=shortPath(f);var lb=row.querySelector(".pl-label");if(!lb.value.trim())lb.value=b.textContent;plPreview(row)}});
+  icons()}
 function addProjLinkRow(label,url,focus,type,desc){var wrap=document.getElementById("projLinks");var row=document.createElement("div");row.className="pl-row";
   var nu=url?normUrl(url):"";var code=type?type==="code":isCode(nu);row.setAttribute("data-t",code?"code":"web");
   row.innerHTML='<div class="pl-line"><span class="pl-ic"></span><input class="pl-url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" value="'+esc(code&&nu?shortPath(codePath(nu)):(nu||""))+'"><input class="pl-label" value="'+esc(label||"")+'"><button type="button" class="pl-rm" title="Remove" onclick="this.closest(\'.pl-row\').remove();updateLinkCount()">&times;</button></div>'+
-    '<textarea class="pl-desc" rows="2" placeholder="What this link is for (optional)">'+esc(desc||"")+'</textarea>';
+    '<div class="pl-hint"></div><textarea class="pl-desc" rows="2" placeholder="What this link is for (optional)">'+esc(desc||"")+'</textarea>';
   wrap.appendChild(row);plPreview(row);updateLinkCount();
   row.querySelector(".pl-url").addEventListener("input",function(){plPreview(row)});
   row.querySelector(".pl-label").addEventListener("input",function(){plPreview(row)});
