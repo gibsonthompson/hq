@@ -1,4 +1,4 @@
-/* SESH service worker (v68)
+/* SESH service worker (v69)
 
    RULES
    1. App pages (/, index.html) are ALWAYS fetched from the network
@@ -17,7 +17,7 @@
 
    Bump CACHE on every release. */
 
-const CACHE = 'hq-assets-v68';
+const CACHE = 'hq-assets-v69';
 const ASSETS = [
   '/icon-192.png',
   '/icon-512.png',

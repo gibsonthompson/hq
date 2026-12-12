@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v68"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v69"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1170,6 +1170,12 @@ body.dragging-proj,body.dragging-proj *{cursor:grabbing!important;user-select:no
 .biz-donebtn{margin-top:6px;padding:4px 2px;border:0;background:none;color:var(--dim2);font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
 .biz-donebtn:hover{color:var(--tx)}
 .biz-none{font-size:12.5px;color:var(--dim2);padding:6px 2px}
+.biz-logo{flex-shrink:0;width:30px;height:30px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px color-mix(in srgb,var(--bc) 45%,transparent)}
+.biz-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.biz-logo.letter{color:#fff;font-weight:800;font-size:14px;box-shadow:none}
+.biz-head>.biz-ic{display:none}
+.biz-card:hover .biz-head>.biz-ic,.biz-card:focus-within .biz-head>.biz-ic{display:flex}
+@media(hover:none){.biz-head>.biz-ic{display:flex}}
 </style></head>
 <body>
 
@@ -1623,7 +1629,7 @@ function normalizeVAreas(arr){if(!Array.isArray(arr))return[];return arr.map(fun
 function normalizeVentures(arr){if(!Array.isArray(arr))return[];return arr.map(function(v){var ts=(v.ts!=null?v.ts:(v.mtime||1));return{id:v.id||mid(),name:v.name||"",ts:ts,mtime:(v.mtime!=null?v.mtime:ts),del:!!v.del}})}
 function normalizeSNotes(arr){if(!Array.isArray(arr))return[];return arr.map(function(n){var ts=(n.ts!=null?n.ts:(n.mtime||1));return{id:n.id||mid(),text:n.text||"",imgs:(Array.isArray(n.imgs)?n.imgs.filter(function(i){return i&&i.p}).map(function(i){return{p:String(i.p),w:Number(i.w)||0,h:Number(i.h)||0}}):[]),status:(n.status==="done"?"done":"open"),ts:ts,mtime:(n.mtime!=null?n.mtime:ts),del:!!n.del}})}
 function normalizeQLinks(arr){if(!Array.isArray(arr))return[];return arr.map(function(l){var ts=(l.ts!=null?l.ts:(l.mtime||1));return{id:l.id||mid(),name:l.name||"",url:l.url||"",group:l.group||"",icon:l.icon||"",opens:Number(l.opens)||0,dark:(l.dark===true?true:(l.dark===false?false:null)),ts:ts,mtime:(l.mtime!=null?l.mtime:ts),del:!!l.del}})}
-function normalizeBiz(arr){if(!Array.isArray(arr))return[];return arr.map(function(b){var ts=(b.ts!=null?b.ts:(b.mtime||1));return{id:b.id||mid(),name:b.name||"",color:b.color||"",order:(typeof b.order==="number"?b.order:ts),ts:ts,mtime:(b.mtime!=null?b.mtime:ts),del:!!b.del}})}
+function normalizeBiz(arr){if(!Array.isArray(arr))return[];return arr.map(function(b){var ts=(b.ts!=null?b.ts:(b.mtime||1));return{id:b.id||mid(),name:b.name||"",url:b.url||"",color:b.color||"",order:(typeof b.order==="number"?b.order:ts),ts:ts,mtime:(b.mtime!=null?b.mtime:ts),del:!!b.del}})}
 function normalizeBItems(arr){if(!Array.isArray(arr))return[];return arr.map(function(x){var ts=(x.ts!=null?x.ts:(x.mtime||1));return{id:x.id||mid(),biz:x.biz||"",type:(x.type==="note"?"note":"todo"),text:x.text||"",done:!!x.done,doneAt:x.doneAt||null,ts:ts,mtime:(x.mtime!=null?x.mtime:ts),del:!!x.del}})}
 function normalizeChats(arr){if(!Array.isArray(arr))return[];return arr.map(function(c){var ts=(c.ts!=null?c.ts:(c.mtime||1));return{id:c.id||mid(),url:c.url||"",title:c.title||"",desc:c.desc||"",ts:ts,mtime:(c.mtime!=null?c.mtime:ts),del:!!c.del}})}
 function normalizeTxn(arr){if(!Array.isArray(arr))return[];return arr.map(function(t){var ts=(t.ts!=null?t.ts:(t.mtime||1));return{id:t.id||mid(),amount:(Math.round((Number(t.amount)||0)*100)/100),direction:(t.direction==="in"?"in":"out"),merchant:t.merchant||"",category:t.category||"Other",account:t.account||"",sender:t.sender||"",business:(t.business||""),type:(/bus/i.test(String(t.type))?"business":"personal"),postedDate:(t.postedDate||null),note:t.note||"",raw:t.raw||"",source:(t.source==="manual"?"manual":"sms"),confidence:(t.confidence==null?null:Number(t.confidence)),del:!!t.del,ts:ts,mtime:(t.mtime!=null?t.mtime:ts)}})}
@@ -1656,7 +1662,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v68"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v69"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -2247,6 +2253,21 @@ function rmReminder(id){
    button. Items are their own synced rows (kind "bitem"), businesses are kind "biz". */
 var BIZ_COLORS=["#22c55e","#84cc16","#ef4444","#f97316","#3b82f6","#06b6d4","#a855f7","#eab308","#ec4899","#14b8a6"];
 var bizShowDone={};
+/* real brand icons, bundled with SESH so they always load sharp */
+var BIZ_LOGOS={biz_vac:"/vac-logo.png",biz_callbird:"/biz/callbird.png",biz_rocket:"/biz/rocket.png",biz_jblawn:"/biz/jblawn.png",biz_greenline:"/biz/greenline.png",
+  biz_peach:"/biz/peach.png",biz_hals:"/biz/hals.png",biz_rsa:"/biz/rsa.png",biz_splash:"/biz/splash.png",biz_gtc:"/biz/gtc.png",biz_screena:"/biz/screena.png",
+  biz_tabr:"/biz/tabr.png",biz_forward:"/biz/forward.png",biz_scopebook:"/biz/scopebook.png",biz_haulitall:"/biz/haulitall.png",biz_contentfarm:"/biz/contentfarm.png"};
+var BIZ_SITES={biz_toro:"https://www.torojunkanddumpsters.com"};
+/* logo: bundled icon, else the business website's icon, else a colored letter */
+function bizLogo(b,c){var letter='<span class="biz-logo letter" style="background:'+c+'">'+esc((b.name||"?").trim().charAt(0).toUpperCase())+'</span>';
+  var src=BIZ_LOGOS[b.id];var site=b.url||BIZ_SITES[b.id]||"";
+  var chain=[];if(src)chain.push(src);if(site){var h=linkHost(normUrl(site));if(h){chain.push("https://"+h+"/apple-touch-icon.png","https://"+h+"/favicon.ico","https://www.google.com/s2/favicons?domain="+h+"&sz=128")}}
+  if(!chain.length)return letter;
+  return '<span class="biz-logo"><img src="'+chain[0]+'" data-chain="'+esc(chain.slice(1).join("|"))+'" data-letter="'+esc((b.name||"?").trim().charAt(0).toUpperCase())+'" data-c="'+c+'" onload="bizLogoOk(this)" onerror="bizLogoNext(this)" alt=""></span>'}
+function bizLogoOk(img){if(img.naturalWidth&&img.naturalWidth<=16){bizLogoNext(img)}}
+function bizLogoNext(img){var ch=(img.getAttribute("data-chain")||"").split("|").filter(Boolean);
+  if(ch.length){img.setAttribute("data-chain",ch.slice(1).join("|"));img.src=ch[0];return}
+  var sp=img.parentNode;sp.className="biz-logo letter";sp.style.background=img.getAttribute("data-c");sp.textContent=img.getAttribute("data-letter")}
 function bizList(){return live(S.businesses).slice().sort(function(a,b){return (a.order-b.order)||String(a.name).localeCompare(String(b.name))})}
 function bizItemsFor(id){return live(S.bizItems).filter(function(x){return x.biz===id})}
 function bizColor(b,i){return b.color||BIZ_COLORS[i%BIZ_COLORS.length]}
@@ -2262,9 +2283,9 @@ function renderBiz(){var g=document.getElementById("bizGrid");if(!g)return;var l
     var done=its.filter(function(x){return x.type==="todo"&&x.done}).sort(function(a,b){return (b.doneAt||0)-(a.doneAt||0)});
     var notes=its.filter(function(x){return x.type==="note"}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
     var h='<div class="biz-card" data-b="'+b.id+'" style="--bc:'+c+'">'+
-      '<div class="biz-head"><span class="biz-dot"></span><span class="biz-name">'+esc(b.name)+'</span>'+
+      '<div class="biz-head">'+bizLogo(b,c)+'<span class="biz-name">'+esc(b.name)+'</span>'+
         '<span class="biz-pill">'+todos.length+' to-do'+(todos.length===1?'':'s')+'</span>'+(notes.length?'<span class="biz-pill bnote">'+notes.length+' note'+(notes.length===1?'':'s')+'</span>':'')+
-        '<button class="biz-ic" data-act="rename" title="Rename"><i data-lucide="pencil"></i></button><button class="biz-ic" data-act="remove" title="Remove business"><i data-lucide="trash-2"></i></button></div>'+
+        '<button class="biz-ic" data-act="site" title="'+(b.url?'Website: '+esc(b.url):'Add website (shows its logo)')+'"><i data-lucide="globe"></i></button><button class="biz-ic" data-act="rename" title="Rename"><i data-lucide="pencil"></i></button><button class="biz-ic" data-act="remove" title="Remove business"><i data-lucide="trash-2"></i></button></div>'+
       '<textarea class="biz-in" data-b="'+b.id+'" rows="1" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Type, then Enter for a to-do"></textarea>'+
       '<div class="biz-adds"><button class="biz-add todo" data-act="todo"><i data-lucide="square-check"></i>Add To-Do<kbd>&#8629;</kbd></button><button class="biz-add bnote" data-act="note"><i data-lucide="sticky-note"></i>Add Note<kbd>&#8984;&#8629;</kbd></button></div>';
     if(todos.length)h+='<div class="biz-list">'+todos.map(function(x){return '<div class="biz-item todo" data-i="'+x.id+'"><button class="biz-check" data-act="check" title="Done"></button><span class="biz-txt">'+esc(x.text)+'</span><button class="biz-ic" data-act="copy" title="Copy"><i data-lucide="copy"></i></button><button class="biz-ic" data-act="edit" title="Edit"><i data-lucide="pencil"></i></button><button class="biz-ic" data-act="del" title="Delete"><i data-lucide="x"></i></button></div>'}).join("")+'</div>';
@@ -2288,7 +2309,7 @@ function addBizItem(bizId,type){var t=document.querySelector('.biz-in[data-b="'+
   t.value="";bizGrow(t);renderBiz();lastSig=stateSignature();spellFix(id);
   var nt=document.querySelector('.biz-in[data-b="'+bizId+'"]');if(nt)nt.focus()}
 function bizItem(id){return S.bizItems.find(function(x){return x.id===id})}
-function addBusiness(){uiPrompt("New business","",{message:"A business you manage, e.g. JB Lawn Care."}).then(function(v){if(v==null)return;v=v.trim();if(!v)return;
+function addBusiness(){uiPrompt("New business","",{message:"A business you manage, e.g. JB Lawn Care. Add its website with the globe button to show its logo."}).then(function(v){if(v==null)return;v=v.trim();if(!v)return;
   var now=Date.now(),id=mid(),mx=bizList().reduce(function(m,b){return Math.max(m,b.order||0)},0);
   S.businesses.push({id:id,name:v,color:"",order:mx+10,ts:now,mtime:now,del:false});save(id);renderBiz();lastSig=stateSignature();
   setTimeout(function(){var t=document.querySelector('.biz-in[data-b="'+id+'"]');if(t)t.focus()},50)})}
@@ -2298,6 +2319,7 @@ document.addEventListener("click",function(e){var grid=document.getElementById("
   if(act==="todo"||act==="note"){addBizItem(bid,act);return}
   if(act==="showdone"){bizShowDone[bid]=!bizShowDone[bid];renderBiz();return}
   if(act==="rename"){var b=S.businesses.find(function(x){return x.id===bid});uiPrompt("Rename business",b.name).then(function(v){if(v==null)return;v=v.trim();if(!v)return;b.name=v;touch(b);save(b.id);renderBiz();lastSig=stateSignature()});return}
+  if(act==="site"){var bs=S.businesses.find(function(x){return x.id===bid});uiPrompt("Business website",bs.url||"",{message:"Its logo shows on the card, e.g. torojunkanddumpsters.com"}).then(function(v){if(v==null)return;v=v.trim();bs.url=v?normUrl(v):"";touch(bs);save(bs.id);renderBiz();lastSig=stateSignature()});return}
   if(act==="remove"){var b2=S.businesses.find(function(x){return x.id===bid});tomb(bid);renderBiz();lastSig=stateSignature();
     toast("Removed "+b2.name+" · tap to undo","trash-2",function(){var g=findAny(bid);if(g){g.item.del=false;g.item.mtime=Date.now();saveLocal();pushItem(bid);renderBiz();lastSig=stateSignature()}});return}
   if(!it)return;
