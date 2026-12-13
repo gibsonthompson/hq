@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v69"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="hq-build" content="v70"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SESH</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SESH"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="/lucide.min.js"></script>
@@ -1662,7 +1662,7 @@ var remoteLoaded=false,lastSynced=0,syncState="idle";
 /* Single source of truth: the hq-build meta tag at the very top of this file.
    The in-app update check reads that same tag from the live server copy, so
    bumping it once per release is all it takes for every device to update. */
-var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v69"})();
+var BUILD=(function(){try{var m=document.querySelector('meta[name="hq-build"]');if(m&&m.content)return m.content}catch(e){}return "v70"})();
 /* ============================================================
    SYNC v21 — one database row per item.
    Changes over v20:
@@ -2910,6 +2910,11 @@ function renderFolder(){var g=lpOpenFolder;if(g==null)return;var ls=linksIn(g);
 function renameFolder(){var g=lpOpenFolder;if(g==null||!lpEdit)return;
   uiPrompt("Rename folder",g,{message:"Every link in this folder moves to the new name."}).then(function(v){if(v==null)return;v=String(v).trim();if(!v||v===g)return;
     linksIn(g).forEach(function(l){l.group=v;touch(l);save(l.id)});lpOpenFolder=v;renderLaunchpad();lastSig=stateSignature()})}
+/* VS Code reuses the window that's already open unless the link asks for a
+   new one, so every VS Code link opens a fresh window (windowId=_blank). Done at
+   click time, so links saved before this get it too. */
+function codeHref(u){u=String(u||"");if(!/^vscode(-insiders)?:\/\/file\//i.test(u)||/[?&]windowId=/.test(u))return u;return u+(u.indexOf("?")>=0?"&":"?")+"windowId=_blank"}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/^vscode/i.test(h)){var n=codeHref(h);if(n!==h)a.setAttribute("href",n)}},true);
 /* ---- Fix Folder Paths ----
    A VS Code link only works if it points at the exact folder on the Mac, and
    SESH can't look at the Mac itself. So: one Terminal command lists every git
